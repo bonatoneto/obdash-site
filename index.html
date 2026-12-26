@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<!--
+  Página do OBDash, no ar em https://obdash.com.br.
+  Antes de lançar em outra loja ou se o app sair do ar: data-fase="breve" troca o selo por "Em breve na App Store".
+  Para medir cada divulgação, use obdash.com.br/?de=nome-da-campanha. O nome só vai no link da loja depois de preencher PT, no
+  fim do arquivo, com o "provider token" dos links de campanha da App Store Connect.
+-->
+<html lang="pt-BR" data-fase="loja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBDash para iPhone</title>
+<meta name="description" content="Boost, RPM e temperaturas ao vivo, códigos de falha em português, 0–100 cronometrado e viagens no mapa. Grátis, sem conta e sem anúncios.">
+<meta name="apple-itunes-app" content="app-id=6851353993">
+<link rel="canonical" href="https://obdash.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="OBDash: seu carro ao vivo no iPhone">
+<meta property="og:description" content="Painel ao vivo, códigos de falha em português, 0–100 e viagens no mapa. Grátis, sem conta e sem anúncios.">
+<meta property="og:url" content="https://obdash.com.br/">
+<meta property="og:image" content="https://obdash.com.br/img/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04060a">
+<link rel="icon" href="img/icone.png">
+<link rel="apple-touch-icon" href="img/icone.png">
+<style>
+@font-face{font-family:Texto;src:url(fontes/Barlow-Medium.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:Texto;src:url(fontes/Barlow-Bold.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:Numero;src:url(fontes/ChakraPetch-Bold.woff2);font-display:swap}
+@font-face{font-family:Mono;src:url(fontes/JetBrainsMono-SemiBold.woff2);font-display:swap}
+:root{color-scheme:dark;--az:#2fa8ff;--vd:#30d158;--am:#ffd60a;--ab:#ff9a1f;--vm:#ff453a;--ci:#4cc2ff;--fundo:#04060a;--cinza:#c3ccd6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--fundo);color:var(--cinza);font:500 18px/1.5 Texto,"Segoe UI",sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--ci)}
+:focus-visible{outline:3px solid var(--am);outline-offset:3px;border-radius:4px}
+.w{width:min(1200px,100% - 40px);margin-inline:auto;position:relative;z-index:1}
+h1,h2{font:400 clamp(36px,5.3vw,76px)/1 Numero,"Arial Narrow",sans-serif;text-transform:uppercase;color:#fff;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,3.9vw,56px)}
+h1 b,h2 b{color:var(--c);display:block}
+p{margin:0;max-width:56ch;text-wrap:pretty}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:22px}
+header img{width:150px}
+nav{display:flex;gap:26px}
+nav a{color:#fff;text-decoration:none;font:14px/44px Mono,monospace;letter-spacing:.04em;text-transform:uppercase}
+nav a:hover{color:var(--am)}
+@media(max-width:560px){nav a:not(:last-child){display:none}}
+
+/* topo */
+.topo{--c:var(--az);position:relative;overflow:clip;padding-bottom:clamp(50px,7vw,100px);background:
+ radial-gradient(60% 46% at 12% 0,#0d4f86 0,transparent 100%),
+ radial-gradient(48% 50% at 96% 26%,#6d3c06 0,transparent 100%),
+ radial-gradient(60% 40% at 50% 84%,#0b5a86 0,transparent 100%)}
+.topo .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 56px;align-items:end}
+.topo header,.topo .cena{grid-column:1/-1}
+.topo .lado{display:grid;gap:22px;justify-items:start;padding-bottom:6px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.selo{display:none}.selo img{height:54px;width:auto}
+[data-fase=loja] .selo{display:block}[data-fase=loja] .breve{display:none}
+.breve{font:19px/1 Numero,sans-serif;color:#04060a;background:#fff;padding:16px 22px;border-radius:12px}
+.acoes a:not(.selo){display:inline-block;color:#fff;font:700 18px/44px Texto,sans-serif;text-underline-offset:5px}
+.cena{position:relative;padding-top:clamp(16px,3vw,40px);perspective:1800px}
+.tras{position:absolute;width:23%;top:-4%;opacity:.55}
+.tras.e{left:-7%;transform:rotateY(30deg) rotate(-9deg)}
+.tras.d{right:-7%;transform:rotateY(-30deg) rotate(9deg)}
+.fone{border-radius:13.5% / 6.4%;padding:2.6%;background:linear-gradient(118deg,#8d939d,#33363d 14%,#50545d 38%,#1d1f24 62%,#6a6f79 88%,#2a2d33);position:relative;box-shadow:0 30px 70px #000c,0 0 110px color-mix(in srgb,var(--c) 38%,transparent)}
+.fone>*{border-radius:11.5% / 5.4%;overflow:hidden;border:solid #000;border-width:clamp(2px,.4vw,5px);background:#000;width:100%}
+.fone.deitado{border-radius:6.4% / 13.5%;padding:1.2%}
+.fone.deitado>*{border-radius:5.4% / 11.5%}
+#vivo{width:min(1010px,100%);margin-inline:auto;transform:rotateX(9deg) rotateY(-7deg) rotate(-1.5deg);transform-style:preserve-3d}
+.legenda{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 18px;margin-top:30px;font-size:15px;text-align:center}
+.legenda button{font:700 15px/1 Texto,sans-serif;color:#fff;background:#0a0e13;border:1px solid #4a5665;border-radius:10px;min-height:44px;padding:0 18px;cursor:pointer}
+
+/* painel do app, em unidades da própria largura */
+.painel{container-type:inline-size;aspect-ratio:2868/1320;color:#fff;font-family:Numero,sans-serif}
+.painel>div{height:100%;padding:1.6cqw 7.6cqw 3.2cqw;display:grid;grid-template-rows:4.4cqw 5cqw 1fr;gap:.6cqw}
+.pt{display:flex;align-items:center;gap:1.7cqw;font:1.25cqw/1 Mono,monospace;color:#93a1b2}
+.pt img{width:11.4cqw}.pt b{color:#fff}.pt i{display:inline-block;width:.8cqw;height:.8cqw;background:#19b57f;margin-right:.6cqw}
+.pt span:last-child{margin-left:auto;border:.12cqw solid #4a5665;padding:.75cqw 1cqw;color:#fff}
+.luz{display:grid;grid-template-columns:repeat(14,1fr);gap:.3cqw;border:.2cqw solid #27303b;padding:.4cqw 1.2cqw}
+.luz i{background:#161d26;height:1.7cqw}.luz i.v{background:#3d1416}
+.luz span{font:1.1cqw/1.5 Mono,monospace;color:#93a1b2;grid-column:span 2}
+.gr{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1.15fr 1fr 1fr 1fr;gap:.2cqw;background:#27303b;border:.2cqw solid #27303b}
+.gr>div{background:#0a0e13;padding:.9cqw 1.2cqw;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.gr small{font:1.25cqw/1.2 Mono,monospace;color:#93a1b2;text-transform:uppercase;white-space:nowrap}
+.gr b{font-size:2.6cqw;line-height:.9;font-variant-numeric:tabular-nums;white-space:nowrap}.gr b small{font-size:1.4cqw;margin-left:.4cqw}
+.gr .rv{grid-row:span 2;justify-content:flex-start;gap:.7cqw}.rv b{font-size:3.2cqw;margin-bottom:.9cqw}
+.gr .bo{grid-column:span 2;align-items:center;justify-content:flex-end;overflow:hidden}
+.bo svg{position:absolute;inset:0;width:100%;height:100%}
+.bo>small{position:absolute;top:.8cqw;left:1.2cqw;color:#0695f2}.bo>small+small{left:auto;right:1.2cqw;color:#93a1b2}
+.gr .ma{grid-row:span 2}.ma b{font-size:12cqw;text-align:center;line-height:.8;margin-bottom:1.6cqw}
+.gr .mi{grid-column:span 2}.mi em{font:normal 1.3cqw/1 Mono,monospace;color:#19b57f}.mi hr{width:100%;height:.9cqw;border:0;margin:0;background:linear-gradient(90deg,#6b2427 0 33%,#0f5a40 33% 55%,#ff8a3d 55%)}
+.mi u{position:absolute;bottom:.5cqw;width:.35cqw;height:1.8cqw;background:#fff}
+.gr .gv b::before{content:"";display:inline-block;width:1.3cqw;height:1.3cqw;border-radius:50%;background:#ed4745;margin-right:.8cqw}
+
+/* funções */
+.mundo{position:relative;overflow:clip}
+.trilha{position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1);fill:none;pointer-events:none}
+.trilha path{vector-effect:non-scaling-stroke;stroke:url(#cor);stroke-linecap:round}
+.f{position:relative;padding-block:clamp(44px,6vw,84px)}
+.f::before{content:"";position:absolute;inset:-32% -12%;background:radial-gradient(42% 46% at var(--gx,26%) 50%,color-mix(in srgb,var(--c) 40%,transparent),transparent)}
+.f .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:30px clamp(30px,7vw,100px);align-items:center}
+.f:nth-of-type(even){--gx:76%}
+.f:nth-of-type(even) .img{order:2}
+.f .t{display:grid;gap:22px}
+.f .img{perspective:1500px;display:grid;justify-items:center}
+.f .fone{width:min(330px,76%);transform:rotateY(var(--ry,14deg)) rotate(var(--rz,-3deg))}
+.f:nth-of-type(even) .fone{--ry:-14deg;--rz:3deg}
+.f .fone.deitado{width:min(620px,104%)}
+.aviso{color:#fff;border-top:2px solid var(--c);padding-top:14px;font-size:16px}
+@media(max-width:760px){
+ .topo .w,.f .w{grid-template-columns:minmax(0,1fr)}
+ .f:nth-of-type(even) .img{order:0}.f .t{order:-1}
+ #vivo{width:112%;margin-left:-6%}.tras{width:32%;top:12px}.cena{padding-top:40px}.trilha{opacity:.42}
+}
+
+/* adaptador */
+.adap{color-scheme:light;background:#fff;color:#2b333d;--c:#0a6fc2}
+.adap .w,.priv .w,.faq .w{padding-block:clamp(56px,7vw,100px)}
+.adap .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px 80px}
+.adap h2,.adap strong{color:#04060a}
+.adap .w>div{display:grid;gap:22px;align-content:start}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
+legend{font-weight:700;color:#04060a;padding:0;margin-bottom:12px}
+fieldset label{display:flex;gap:14px;align-items:center;min-height:54px;padding:8px 18px;border:2px solid #c9d1da;border-radius:12px;cursor:pointer}
+fieldset input{accent-color:#0a6fc2;width:20px;height:20px;margin:0;flex:none}
+fieldset label:has(:checked){border-color:#0a6fc2;background:#eaf4fd;color:#04060a}
+#resp{background:#04060a;color:#fff;border-radius:12px;padding:20px 22px;min-height:128px}
+#resp strong{display:block;color:var(--r,#fff);font:400 27px/1 Numero,sans-serif;text-transform:uppercase;margin-bottom:8px}
+ol{list-style:none;margin:0;padding:0;border-top:2px solid #04060a}
+ol li{padding:16px 0;border-bottom:1px solid #c9d1da}
+ol strong{display:block;font-size:20px}
+
+.priv{--c:#fff;background:#0a55a0;color:#e6f2ff}
+.priv .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:26px 80px;align-items:end}
+.priv h2 b{color:#ffd60a}
+.priv div{display:grid;gap:16px}.priv a{color:#fff}
+
+.faq h2{margin-bottom:30px}
+.faq .l{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:0 60px}
+details{border-top:1px solid #27303b;padding-block:4px}
+summary{color:#fff;font:700 19px/1.35 Texto,sans-serif;padding:16px 34px 16px 0;cursor:pointer;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:10px;font:28px/1 Numero,sans-serif;color:var(--am)}
+[open]>summary::after{content:"–"}
+details p{padding:0 0 18px}
+
+.fim{--c:var(--am);position:relative;overflow:clip;text-align:center;background:radial-gradient(56% 120% at 50% 110%,#7a4a00,transparent),radial-gradient(40% 90% at 8% 100%,#5c1512,transparent),radial-gradient(40% 90% at 92% 100%,#0d4f86,transparent)}
+.fim .w{display:grid;gap:24px;justify-items:center;padding-block:clamp(70px,9vw,130px)}
+footer{border-top:1px solid #27303b;font-size:15px}
+footer .w{padding-block:30px;display:grid;gap:14px}
+footer nav{flex-wrap:wrap;gap:0 24px}footer nav a,footer nav a:not(:last-child){display:block;font:700 15px/44px Texto,sans-serif;letter-spacing:0;text-transform:none}
+footer p{max-width:90ch}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="topo"><div class="w">
+ <header><img src="img/logo.png" alt="OBDash" width="780" height="162"><nav aria-label="Principal"><a href="#funcoes">Funções</a><a href="#duvidas">Dúvidas</a><a href="#adaptador">Adaptador</a></nav></header>
+ <h1>Seu carro <b>ao vivo no iPhone</b></h1>
+ <div class="lado">
+  <p>Veja boost, RPM, marcha e temperaturas num painel que você monta. Leia os códigos de falha em português, cronometre o 0–100 e guarde cada viagem. Grátis, sem conta e sem anúncios.</p>
+  <div class="acoes"><span class="breve">Em breve na App Store</span><a class="selo" data-loja href="https://apps.apple.com/br/app/id6851353993"><img alt="Baixar na App Store" data-src="img/selo-app-store.svg"></a><a href="#adaptador">Meu adaptador serve?</a></div>
+ </div>
+ <div class="cena">
+  <div class="tras e" aria-hidden="true"><div class="fone" style="--c:var(--vm)"><img src="img/05-falhas.webp" alt="" width="720" height="1564"></div></div>
+  <div class="tras d" aria-hidden="true"><div class="fone" style="--c:var(--vd)"><img src="img/02-cidade.webp" alt="" width="720" height="1564"></div></div>
+  <div id="vivo"><div class="fone deitado"><div class="painel" role="img" aria-label="Painel do OBDash com o celular deitado: rotação, velocidade, marcha, boost, temperaturas, bateria e pressão do rail mudando durante uma aceleração."><div>
+   <div class="pt"><img src="img/logo.png" alt=""><span><i></i>LINK <b>OK</b></span><span><i></i>ECU <b>ON</b></span><span><i></i>BAT <b>14,0 V</b></span><span><i></i>GPS <b>OK</b></span><span>PISTA</span></div>
+   <div class="luz" id="luz" aria-hidden="true"></div>
+   <div class="gr">
+    <div class="rv"><small>RPM</small><b id="rpm">4.670</b><small>Velocidade</small><b><span id="vel">72</span><small>km/h</small></b></div>
+    <div class="bo"><svg viewBox="0 0 400 78" preserveAspectRatio="none" fill="none" stroke-width="10"><path d="M40 84Q200-46 360 84" stroke="#1a222c"/><path id="arco" d="M40 84Q200-46 360 84" stroke="#0695f2" pathLength="100"/></svg><small>Boost</small><small>Pico 1,26</small><b><span id="boost">1,18</span><small>bar</small></b></div>
+    <div class="ma"><small>Marcha</small><b id="marcha">2</b></div>
+    <div><small>Ar de admissão</small><b><span id="ar">35</span><small>°C</small></b></div>
+    <div><small>Temp. do líquido</small><b>93<small>°C</small></b></div>
+    <div><small>Bateria</small><b>14,0<small>V</small></b></div>
+    <div><small>Pressão do rail</small><b><span id="rail">201</span><small>bar</small></b></div>
+    <div><small>Catalisador</small><b><span id="cat">526</span><small>°C</small></b></div>
+    <div><small>Pedal</small><b><span id="pedal">100</span><small>%</small></b></div>
+    <div class="mi"><small>Mistura</small><em id="mist">Rica sob carga</em><hr><u id="agulha" style="left:78%"></u></div>
+    <div><small>Força G</small><b><span id="g">0,38</span><small>G</small></b></div>
+    <div class="gv"><small>Log</small><b>Gravar</b></div>
+   </div>
+  </div></div></div></div>
+  <div class="legenda"><span>Demonstração com dados de exemplo, no modelo Pista do app.</span><button type="button" id="pausa">Pausar</button></div>
+ </div>
+</div></div>
+
+<main>
+<div class="mundo" id="funcoes">
+ <svg class="trilha" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="cor" x1="0" y1="0" x2="0" y2="600" gradientUnits="userSpaceOnUse"><stop offset=".08" stop-color="#30d158"/><stop offset=".25" stop-color="#ff453a"/><stop offset=".42" stop-color="#ff9a1f"/><stop offset=".58" stop-color="#2fa8ff"/><stop offset=".75" stop-color="#30d158"/><stop offset=".92" stop-color="#4cc2ff"/></linearGradient></defs></svg>
+
+ <section class="f" style="--c:var(--vd)"><div class="w"><div class="img"><div class="fone"><img loading="lazy" src="img/02-editar.webp" width="720" height="1564" alt="Tela Editar Painel, com o componente de boost escolhido e os controles de tamanho e desenho."></div></div>
+ <div class="t"><h2>Monte o painel <b>do seu jeito</b></h2><p>São 42 componentes: boost, RPM, marcha, pressão do rail, mistura, força G e mais. Mude o tamanho, o desenho e a posição de cada um, ou comece por um modelo pronto.</p><p>Vire o celular no suporte e o painel se rearruma. Cada posição guarda a sua montagem.</p></div></div></section>
+
+ <section class="f" style="--c:var(--vm)"><div class="w"><div class="img"><div class="fone"><img loading="lazy" src="img/05-falhas.webp" width="720" height="1564" alt="Tela Falhas, com quatro códigos lidos do carro e a explicação de cada um."></div></div>
+ <div class="t"><h2>Entenda a luz <b>da injeção</b></h2><p>O app lê os códigos confirmados, pendentes e permanentes, explica em português e mostra os dados do momento da falha. Você chega à oficina sabendo do que se trata.</p><p class="aviso">Com o motor desligado, dá para apagar os códigos de emissões. Apagar não conserta: se o defeito continuar, o código volta.</p></div></div></section>
+
+ <section class="f" style="--c:var(--ab)"><div class="w"><div class="img"><div class="fone"><img loading="lazy" src="img/04-puxada.webp" width="720" height="1564" alt="Resultado de um 0 a 100 em 9,20 segundos, com o gráfico de boost e RPM."></div></div>
+ <div class="t"><h2>0–100 <b>cronometrado</b></h2><p>O cronômetro começa sozinho na largada. Meça 0–100, retomadas e 1/4 de milha, veja o boost e o RPM da puxada e compare com a sua melhor marca. A margem de erro aparece ao lado do tempo.</p><p class="aviso">Só em local fechado, seguro e autorizado. Nunca em via pública.</p></div></div></section>
+
+ <section class="f" style="--c:var(--az)"><div class="w"><div class="img"><div class="fone"><img loading="lazy" src="img/09-viagem.webp" width="720" height="1564" alt="Relatório de uma viagem de exemplo no centro de São Paulo, com o trajeto colorido pela velocidade."></div></div>
+ <div class="t"><h2>Cada viagem <b>no mapa</b></h2><p>A gravação começa quando o carro anda. Depois você vê o trajeto pela velocidade, o tempo, o consumo estimado e o pico de boost, com resumo por semana e por mês.</p><p>Pode bloquear a tela ou abrir o mapa: a viagem continua sendo gravada.</p></div></div></section>
+
+ <section class="f" style="--c:var(--vd)"><div class="w"><div class="img"><div class="fone"><img loading="lazy" src="img/08-saude.webp" width="720" height="1564" alt="Tela Saúde do motor, com a avaliação de turbo, ignição, mistura, sonda e bateria."></div></div>
+ <div class="t"><h2>De olho <b>no motor</b></h2><p>Enquanto você dirige, o app avalia 11 pontos, como bomba de combustível, turbo, ignição, sonda, catalisador e arrefecimento.</p><p class="aviso">É uma triagem com os dados que o carro informa. Não substitui o mecânico.</p></div></div></section>
+
+ <section class="f" style="--c:var(--ci)"><div class="w"><div class="img"><div class="fone deitado"><img loading="lazy" src="img/06-telemetria.webp" width="1500" height="690" alt="Telemetria com o celular deitado: velocidade, RPM, boost e pedal no mesmo gráfico."></div></div>
+ <div class="t"><h2>Cada volta <b>no gráfico</b></h2><p>Grave tudo o que o app lê, escolha os dados e amplie o trecho que interessa. O dinamômetro estima potência e torque na roda a partir de uma aceleração gravada.</p><p>Exporte em CSV, GPX ou KML.</p></div></div></section>
+</div>
+
+<section class="adap" id="adaptador"><div class="w">
+ <div><h2>Meu adaptador <b>serve?</b></h2>
+  <p>Para falar com o carro, o app usa um adaptador na tomada OBD2. Ele precisa ser do tipo ELM327 com <strong>Bluetooth LE</strong>, também chamado de BLE ou Bluetooth 4.0.</p>
+  <fieldset><legend>O que diz a caixa ou o anúncio do seu?</legend>
+   <label><input type="radio" name="tipo" id="t-ble" value="ble" checked>Bluetooth LE, BLE ou Bluetooth 4.0</label>
+   <label><input type="radio" name="tipo" id="t-classico" value="classico">Bluetooth 2.0 ou 3.0, só para Android</label>
+   <label><input type="radio" name="tipo" id="t-wifi" value="wifi">Wi-Fi</label>
+   <label><input type="radio" name="tipo" id="t-nao" value="nao">Não sei</label></fieldset>
+  <div id="resp" aria-live="polite" style="--r:#30d158"><strong>Serve</strong>Se for do tipo ELM327, é o que o OBDash usa. Não precisa parear nos Ajustes do iPhone: a busca é feita dentro do app.</div>
+ </div>
+ <div><ol>
+  <li><strong>Encaixe na tomada OBD2</strong>Ela costuma ficar embaixo do painel, do lado do motorista. Ligue a ignição.</li>
+  <li><strong>Procure pelo app</strong>Em Ajustes, toque na primeira linha e em “Procurar adaptador OBD2”.</li>
+  <li><strong>Prenda o iPhone num suporte</strong>Ajuste tudo com o carro parado. Depois é só dirigir.</li></ol>
+  <p><strong>Ainda sem adaptador?</strong> O simulador do app repete uma volta real gravada, e dá para conhecer tudo antes de comprar.</p></div>
+</div></section>
+
+<section class="priv"><div class="w"><h2>O que o app lê <b>fica no seu iPhone</b></h2>
+ <div><p>Viagens, logs, falhas e localização ficam no aparelho e só saem quando você exporta. Não há conta, anúncio nem rastreamento. Esta página também não usa cookies.</p><p><a href="politica-de-privacidade.html">Ler a política de privacidade</a></p></div></div></section>
+
+<section class="faq" id="duvidas"><div class="w"><h2>Dúvidas</h2><div class="l">
+ <div>
+ <details open><summary>Funciona no meu carro?</summary><p>O carro precisa ter a tomada OBD2. Cada modelo informa dados diferentes, e nenhum informa todos: alguns componentes podem ficar vazios. O app mostra o que o seu carro responde.</p></details>
+ <details><summary>Quanto custa?</summary><p>O OBDash é grátis, sem anúncios e sem conta. O adaptador é comprado à parte, na loja que você preferir.</p></details>
+ <details><summary>Qual iPhone preciso ter?</summary><p>Qualquer um com iOS 17 ou mais novo.</p></details>
+ </div><div>
+ <details><summary>Tem para Android?</summary><p>Ainda não. O iPhone vem primeiro.</p></details>
+ <details><summary>Os resultados são exatos?</summary><p>São medidas do carro e do iPhone, com margem de erro. O consumo e o dinamômetro são estimativas: dependem do peso, do combustível e da cilindrada que você informa.</p></details>
+ <details><summary>O app muda alguma coisa no carro?</summary><p>Ele só lê. A única exceção é apagar os códigos de falha, e isso só acontece quando você pede e confirma.</p></details>
+ </div></div></div></section>
+</main>
+
+<section class="fim"><div class="w"><h2>Conheça o que <b>o painel esconde</b></h2>
+ <div class="acoes"><span class="breve">Em breve na App Store</span><a class="selo" data-loja href="https://apps.apple.com/br/app/id6851353993"><img alt="Baixar na App Store" data-src="img/selo-app-store.svg"></a></div></div></section>
+
+<footer><div class="w"><nav aria-label="Rodapé"><a href="suporte.html">Suporte</a><a href="politica-de-privacidade.html">Política de privacidade</a><a href="mailto:joao.bonato@pergamo-consulting.com">joao.bonato@pergamo-consulting.com</a></nav>
+ <p>Não mexa no telefone dirigindo e respeite as leis de trânsito. As telas são do simulador do app, e a viagem mostrada é inventada.</p>
+ <p>Apple, iPhone e App Store são marcas da Apple Inc. ELM327 é marca da Elm Electronics.</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i), R=document.documentElement;
+
+/* link da loja: ?de=nome vira a campanha nos relatórios da App Store Connect */
+const PT='';
+if(R.dataset.fase==='loja'){
+ document.querySelectorAll('[data-src]').forEach(i=>i.src=i.dataset.src);
+ const de=(new URLSearchParams(location.search).get('de')||'site').replace(/[^\w-]/g,'').slice(0,30)||'site';
+ if(PT)document.querySelectorAll('[data-loja]').forEach(a=>a.href+=`?pt=${PT}&ct=${de}&mt=8`);
+}
+
+/* rastro de luz: camadas de linhas largas e fracas até uma fina e clara */
+const S=document.querySelector('.trilha'), curva=d=>`M${50+d} -10C${92+d} 40 ${96-d} 90 ${52+d} 130S${4+d} 190 ${40-d} 235S${100-d} 290 ${58+d} 340S${0+d} 400 ${44+d} 440S${98-d} 500 ${50-d} 545S${20+d} 590 ${40} 615`;
+S.insertAdjacentHTML('beforeend',[[0,90,.035],[0,54,.05],[0,28,.08],[0,12,.16],[-2.5,2,.5],[-1.2,1.5,.7],[0,3,.95],[1.4,1.5,.6],[3,2,.45],[4.4,1,.5]].map(([d,w,o])=>`<path d="${curva(d)}" stroke-width="${w}" opacity="${o}"/>`).join(''));
+
+/* adaptador */
+const RESP={ble:['#30d158','Serve','Se for do tipo ELM327, é o que o OBDash usa. Não precisa parear nos Ajustes do iPhone: a busca é feita dentro do app.'],
+ classico:['#ff6a61','Não serve','O OBDash não funciona com Bluetooth clássico. Procure um adaptador que diga BLE ou Bluetooth 4.0.'],
+ wifi:['#ff6a61','Não serve','O OBDash não usa Wi-Fi, mesmo que o anúncio diga “compatível com iPhone”. Procure um que diga BLE ou Bluetooth 4.0.'],
+ nao:['#ffd60a','Veja o anúncio','Procure por “BLE”, “Bluetooth LE” ou “Bluetooth 4.0”. Só “compatível com iPhone” não basta: os de Wi-Fi também dizem isso.']};
+const responde=()=>{const m=document.querySelector('[name=tipo]:checked'),[c,t,x]=RESP[m.value],s=document.createElement('strong');s.textContent=t;$('resp').style.setProperty('--r',c);$('resp').replaceChildren(s,x)};
+document.querySelectorAll('[name=tipo]').forEach(i=>i.addEventListener('change',responde));responde();
+
+/* painel ao vivo: uma aceleração de exemplo, em laço */
+const luz=$('luz');luz.innerHTML='<i></i>'.repeat(12)+'<i class="v"></i>'.repeat(2)+[0,1,2,3,4,5,6].map(n=>`<span${n>5?' style="color:#ed4745"':''}>${n}</span>`).join('');
+const L=[...luz.querySelectorAll('i')], K=[0,118,65,46,34], num=(x,c=0)=>x.toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFractionDigits:c});
+const e={v:72,m:2,b:1.18,p:100,g:.38,ar:35,cat:526,sobe:true,troca:0};
+function desenha(){
+ const rpm=Math.max(850,e.v*K[e.m]);
+ $('rpm').textContent=num(Math.round(rpm/10)*10);$('vel').textContent=num(e.v);$('marcha').textContent=e.m;
+ $('boost').textContent=num(e.b,2).replace('-','−');$('pedal').textContent=num(e.p);$('g').textContent=num(Math.abs(e.g),2);
+ $('ar').textContent=num(e.ar);$('cat').textContent=num(e.cat);$('rail').textContent=num(60+Math.max(0,e.b)*119);
+ const x=(e.b+1)/2.6*100,a=Math.min(38.5,x),z=Math.max(38.5,x);$('arco').setAttribute('stroke-dasharray',`0 ${a} ${z-a} 200`);$('arco').setAttribute('stroke',e.b<0?'#8c9aab':'#0695f2');
+ $('agulha').style.left=(e.p>60?78:44)+'%';$('mist').textContent=e.p>60?'Rica sob carga':'Normal';
+ const n=Math.round(rpm/500);L.forEach((l,i)=>l.style.background=i<n?(i>11?'#ed4745':i>9?'#f5a111':'#19b57f'):'');
+}
+function passo(d){
+ const alvo=e.sobe&&e.troca<=0;e.troca-=d;
+ e.p+=((alvo?100:e.sobe?20:0)-e.p)*Math.min(1,d*9);
+ const ac=alvo?[0,21,15,10.5,7][e.m]:e.sobe?0:-13;e.v+=ac*d;e.g+=(ac/35.3-e.g)*Math.min(1,d*6);
+ e.b+=((alvo?1.24:e.sobe?.55:-.62)-e.b)*Math.min(1,d*(alvo?3.2:5));
+ e.ar+=((alvo?41:34)-e.ar)*d*.12;e.cat+=((alvo?610:520)-e.cat)*d*.1;
+ const r=e.v*K[e.m];
+ if(e.sobe&&r>6350&&e.m<4){e.m++;e.troca=.28}
+ if(e.sobe&&e.v>134)e.sobe=false;
+ if(!e.sobe&&e.m>1&&r<1900)e.m--;
+ if(!e.sobe&&e.v<24){e.sobe=true;e.m=1}
+}
+desenha();
+let ligado=!matchMedia('(prefers-reduced-motion:reduce)').matches,visivel=true,ult=0,quadro=0;
+const roda=t=>{if(!ligado||!visivel){quadro=0;return}const d=Math.min(.05,(t-ult)/1000);ult=t;passo(d);desenha();quadro=requestAnimationFrame(roda)};
+const vai=()=>{if(ligado&&visivel&&!quadro){ult=performance.now();quadro=requestAnimationFrame(roda)}$('pausa').textContent=ligado?'Pausar':'Ver em movimento'};
+$('pausa').addEventListener('click',()=>{ligado=!ligado;vai()});
+const olho=new IntersectionObserver(([x])=>{visivel=x.isIntersecting;vai()});olho.observe($('vivo'));vai();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Help for OBDash, the OBD2 dashboard and scanner for iPhone.">
+<title>OBDash · Support</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #000; color: #c3ccd6; font: 17px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 48px 22px 80px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; color: #fff; }
+  h2 { font-size: 20px; line-height: 1.3; margin: 36px 0 8px; color: #fff; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 20px; }
+  li { margin-bottom: 8px; }
+  strong { color: #fff; }
+  .info { color: #93a1b2; font-size: 15px; }
+  a { color: #4cc2ff; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <h1>OBDash Support</h1>
+  <p>Write to <a href="mailto:joao.bonato@pergamo-consulting.com">joao.bonato@pergamo-consulting.com</a>. If the problem is with the car or the adapter, send the diagnostics too: in the app, under Settings › Help and support › Send diagnostics.</p>
+
+
+  <h2>Which adapter works?</h2>
+  <p>An ELM327-type OBD2 adapter with Bluetooth LE (BLE). Classic Bluetooth and Wi-Fi adapters don’t work with the app.</p>
+
+  <h2>The app can’t find the adapter</h2>
+  <ul>
+    <li>Turn on the ignition and check that the adapter is firmly seated in the OBD2 port.</li>
+    <li>You don’t need to pair it in iPhone Settings. The search is done inside the app: in Settings, tap the first row and then “Find OBD2 adapter”.</li>
+    <li>Close other apps that use the adapter: it talks to one at a time.</li>
+    <li>Check that Bluetooth is on and allowed for OBDash in iPhone Settings.</li>
+    <li>If it still doesn’t show up, use “Show all devices”.</li>
+  </ul>
+
+  <h2>It connected, but some widgets are empty</h2>
+  <p>Each car reports different data, and none reports everything. Settings › All data shows what your car responds with. To replace the empty widgets, use Settings › Edit Dashboard.</p>
+
+  <h2>Can I lock the screen or use maps while driving?</h2>
+  <p>Yes. The trip and the log keep going with the screen locked or with another app in front. Just don’t close the app by swiping it up: that stops the recording. What was already recorded is recovered when you open it again.</p>
+
+  <h2>The trip has no map</h2>
+  <p>Location is off by default. Turn it on in Settings › Location (GPS) and allow access when the iPhone asks. Older trips will still have no map.</p>
+
+  <h2>Fuel economy doesn’t show up</h2>
+  <p>Some cars don’t report fuel consumption or the air going into the engine. For those, enter the engine displacement in Settings › My car. If you use ethanol, enter that there too, otherwise the km/l comes out too high.</p>
+
+  <h2>Are the results exact?</h2>
+  <p>They are measurements from the car and the iPhone, with a margin of error. The run shows the margin next to the time. The dyno and the fuel economy are estimates: they depend on the weight, fuel and engine displacement entered in My car.</p>
+
+  <h2>Does clearing the codes fix the car?</h2>
+  <p>No. Clearing wipes the record and turns off the check engine light, but the code comes back if the problem is still there. The engine’s on-board tests also start over. The app keeps a copy of what was cleared in Faults › Copies.</p>
+
+  <h2>Does Engine health replace a mechanic?</h2>
+  <p>No. It is a screening based on the data the car reports. “Check” means it’s worth measuring with shop equipment before replacing a part.</p>
+
+  <h2>Can I use it without the car?</h2>
+  <p>Yes. In Settings, tap the first row and choose a simulator under “Without the car”. Its data doesn’t mix with your car’s data.</p>
+
+  <h2>I got a new iPhone. Do I lose my trips?</h2>
+  <p>The data stays on the device and moves with it when you transfer everything to the new iPhone or restore a backup. Removing the app deletes the data.</p>
+
+  <h2>Privacy</h2>
+  <p>The app does not collect data. Read the <a href="politica-de-privacidade-en.html">privacy policy</a>.</p>
+</main>
+</body>
+</html>
