@@ -205,6 +205,37 @@ def guia(nome, i, datas):
         'conheca': f'<a href="{caminho("inicial", i)}">{t["guia"]["conheca"]}</a>'})
 
 
+# ---------- dados estruturados: só o que a página mostra
+
+def dados_estruturados(pagina, i, datas):
+    organizacao = {'@type': 'Organization', '@id': SITE + '/#organizacao', 'name': 'OBDash', 'url': SITE + '/',
+                   'logo': {'@type': 'ImageObject', 'url': SITE + '/img/icone-512.png', 'width': 512, 'height': 512}}
+    url = SITE + caminho(pagina, i)
+    if pagina == 'inicial':
+        grafo = [organizacao, {'@type': 'WebSite', '@id': SITE + '/#site', 'name': 'OBDash', 'url': SITE + '/', 'inLanguage': [LANG[x] for x in IDIOMAS],
+                               'publisher': {'@id': organizacao['@id']}}]
+        if LOJA[i]['na_loja']:
+            grafo.append({'@type': 'MobileApplication', '@id': url + '#app', 'name': 'OBDash', 'url': url, 'description': T[i]['descricao'], 'inLanguage': LANG[i],
+                          'operatingSystem': 'iOS 17.0', 'applicationCategory': 'UtilitiesApplication', 'installUrl': LOJA[i]['endereco'],
+                          'image': SITE + '/img/icone-512.png', 'publisher': {'@id': organizacao['@id']},
+                          'screenshot': [f'{SITE}/img/telas/{i}/{next((RAIZ / "img/telas" / i).glob(x["tela"] + "-*.webp")).name}' for x in T[i]['secoes']],
+                          'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': LOJA[i]['moeda']}})
+    elif pagina in GUIAS:
+        g = G[i][pagina]
+        limpo = html.unescape(re.sub(r'<[^>]+>|&shy;', '', g['h1']))
+        grafo = [{'@type': 'Article', '@id': url + '#artigo', 'headline': limpo, 'description': g['descricao'], 'inLanguage': LANG[i], 'mainEntityOfPage': url,
+                  'image': {'@type': 'ImageObject', 'url': f'{SITE}/img/compartilhar/{pagina}-{i}.jpg', 'width': 1200, 'height': 630},
+                  'datePublished': datas['criada'], 'dateModified': datas['mudou'], 'author': {'@id': organizacao['@id']}, 'publisher': {'@id': organizacao['@id']}},
+                 organizacao,
+                 {'@type': 'BreadcrumbList', 'itemListElement': [
+                     {'@type': 'ListItem', 'position': 1, 'name': T[i]['guia']['inicio'], 'item': SITE + caminho('inicial', i)},
+                     {'@type': 'ListItem', 'position': 2, 'name': g['curto'], 'item': url}]}]
+    else:
+        return ''
+    texto = json.dumps({'@context': 'https://schema.org', '@graph': grafo}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    return f'<script type="application/ld+json">{texto}</script>\n'
+
+
 # ---------- o que todas as páginas têm
 
 def css(*nomes):
@@ -253,7 +284,7 @@ def monta(pagina, i, datas):
         'og_tipo': tipo, 'og_locale': OG[i], 'og_outros': '\n'.join(f'<meta property="og:locale:alternate" content="{OG[x]}">' for x in IDIOMAS if x != i),
         'og_titulo': attr(og_t), 'og_descricao': attr(og_d), 'og_imagem': cartao, 'og_alt': attr(og_t),
         'css': css('comum', {'inicial': 'inicial', 'suporte': 'texto', 'politica': 'texto'}.get(pagina, 'guia')),
-        'dados': '',
+        'dados': dados_estruturados(pagina, i, datas),
         'classe': 'guia' if eh_guia else pagina, 'cor': G[i][pagina]['cor'] if eh_guia else 'az', 'pular': t['pular'], 'inicio': caminho('inicial', i), 'logo': attr(t['logo']), 'menu': attr(t['menu']),
         'links': ''.join(f'<a href="{base}#{t["ids"][k]}">{t["menu_" + k]}</a>' for k in ['funcoes', 'adaptador', 'guias', 'duvidas']),
         'idioma': t['idioma'], 'nome_idioma': NOME[i], 'idiomas': ''.join(map(idioma, IDIOMAS)),
