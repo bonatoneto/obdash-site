@@ -1,0 +1,56 @@
+url: fr/guides/voyant-moteur-allume/
+cor: vm
+tela: 05-falhas
+titulo: Voyant moteur allumé : que faire et comment lire le code
+descricao: Voyant moteur orange fixe : roulez doucement et lisez le code. S’il clignote, levez le pied et arrêtez-vous dès que possible. Le lire avec un iPhone.
+curto: Voyant moteur allumé : que faire
+resumo: Fixe ou clignotant, comment lire le code avec l’iPhone et ce que l’on perd en l’effaçant.
+h1: Voyant moteur allumé : <b>que faire, et comment lire le code avec l’iPhone</b>
+---
+<p class="resposta"><strong>Réponse courte.</strong> Regardez d’abord s’il clignote. <strong>Orange fixe</strong>, et la voiture roule normalement : vous pouvez continuer doucement, lire le code et prendre rendez-vous au garage. <strong>Orange clignotant</strong> : le moteur a des ratés qui peuvent abîmer le catalyseur en peu de temps. Levez le pied et arrêtez-vous dès que c’est possible sans danger. Si un voyant rouge s’allume aussi, huile ou température, arrêtez-vous et coupez le moteur.</p>
+
+<h2>Ce que veut dire chaque situation</h2>
+<p>Le calculateur du moteur allume ce voyant quand il trouve un défaut qui peut augmenter la pollution de la voiture. Ce peut être un bouchon de réservoir mal fermé, un mauvais carburant, une bobine ou un capteur. Le voyant ne dit pas lequel : c’est le code gardé dans le calculateur qui le dit.</p>
+<ul class="cartoes">
+<li><h3>Allumé au contact, éteint moteur tournant</h3><p>Normal. La voiture teste simplement l’ampoule.</p></li>
+<li><h3>Orange fixe</h3><p>Il y a un défaut confirmé. Lisez le code et n’attendez pas pour aller au garage.</p></li>
+<li><h3>Orange clignotant</h3><p>Ratés d’allumage importants : du carburant non brûlé arrive au catalyseur. Arrêtez-vous dès que possible.</p></li>
+<li><h3>Il s’est allumé puis éteint</h3><p>Le défaut n’est pas revenu depuis un moment, mais le code peut être encore gardé. Il vaut la peine de le lire.</p></li>
+</ul>
+
+<h2>Lire le code avec l’iPhone</h2>
+<ol class="passos">
+<li><h3>Branchez l’adaptateur</h3><p>Un ELM327 avec Bluetooth LE, sur la prise OBD2. Si vous n’en avez pas encore, voyez <a href="{{guia:adaptador}}">quel adaptateur fonctionne avec l’iPhone</a>.</p></li>
+<li><h3>Mettez le contact, voiture à l’arrêt</h3><p>Pour lire, le moteur peut être coupé ou en marche.</p></li>
+<li><h3>Connectez-vous dans OBDash</h3><p>Dans Réglages, touchez la première ligne, puis « Rechercher un adaptateur OBD2 ».</p></li>
+<li><h3>Ouvrez l’onglet Défauts</h3><p>Si la lecture ne démarre pas toute seule, touchez « Lire maintenant ». Elle prend quelques secondes.</p></li>
+<li><h3>Touchez le code</h3><p>L’app montre ce qu’il veut dire, son état et les données figées au moment du défaut, comme le régime et la température.</p></li>
+</ol>
+[[tela 05-falhas | Écran Défauts d’OBDash avec les codes P0299 confirmé, P0171 en attente, P1336 confirmé et U0415 confirmé. | Quatre codes dans le simulateur de défauts de l’app. Vous pouvez ouvrir ce même écran sans être dans la voiture.]]
+
+<h2>Comprendre le code, lettre par lettre</h2>
+<p>Prenez le P0299 de l’écran, « pression de turbo inférieure à la valeur attendue » :</p>
+<dl class="partes">
+<div><dt>P</dt><dd>Le système. P pour le moteur et la boîte de vitesses, C pour le châssis, B pour la carrosserie et U pour la communication entre calculateurs.</dd></div>
+<div><dt>0</dt><dd>Code standard, le même pour toutes les marques. Avec un 1, comme P1336, c’est un code constructeur, dont le sens change d’une marque à l’autre.</dd></div>
+<div><dt>299</dt><dd>Le défaut lui-même. Ici, le turbo fournit moins de pression que le calculateur n’en demande.</dd></div>
+</dl>
+<p>Regardez aussi l’état. <strong>Confirmé</strong> : le calculateur a allumé le voyant ou peut l’allumer. <strong>En attente</strong> : il est apparu récemment et n’est pas encore confirmé. <strong>Permanent</strong> : seul le calculateur peut l’effacer, une fois son propre test réussi.</p>
+[[tela 05-falha-detalhe | Détail du code P0299 dans OBDash, avec les causes courantes, le calculateur concerné et les données figées. | Le détail du P0299, avec les causes courantes et les données figées.]]
+
+<h2>Le code désigne un symptôme, pas une pièce</h2>
+<p>Le P0171 dit que le mélange est pauvre. La cause peut être une prise d’air, une pression de carburant trop basse ou un capteur encrassé. Remplacer la première pièce trouvée dans une recherche, sans mesurer, c’est dépenser au hasard. Apportez le code et les données figées au garagiste : dans Défauts, le bouton « Envoyer au garagiste » prépare le texte.</p>
+
+<h2>Peut-on éteindre le voyant avec l’app ?</h2>
+<p>Moteur coupé, vous pouvez effacer les codes d’émissions. Avant de le faire, sachez ce qui se passe :</p>
+<ul>
+<li><strong>Effacer ne répare rien.</strong> Si le défaut persiste, le code revient.</li>
+<li><strong>Le calculateur perd les données figées</strong>, qui aident à trouver la cause. OBDash en garde une copie dans Défauts › Copies.</li>
+<li><strong>Les tests d’émissions repartent de zéro.</strong> Un contrôle technique juste après peut mal se passer, et un voyant moteur resté allumé entraîne une contre-visite.</li>
+<li><strong>Les codes d’airbag ne sont pas effacés</strong> par l’app, par sécurité.</li>
+</ul>
+<p>Si la voiture part au garage, mieux vaut ne rien effacer.</p>
+[[tela 12-apagar | Écran Effacer le code d’OBDash, qui prévient qu’une copie est gardée, que le code peut revenir et que les tests d’émissions repartent de zéro. | L’app explique ce que vous perdez avant de demander la confirmation.]]
+
+<h2>Voyant allumé, mais aucun code</h2>
+<p>Cela arrive. L’OBD2 standard couvre ce qui touche aux émissions, et une partie des défauts reste seulement dans les codes constructeur ou dans d’autres calculateurs. OBDash essaie aussi de lire les codes constructeur. Si le voyant reste allumé et que rien n’apparaît, seule une valise de la marque, au garage, montrera la cause.</p>

@@ -1,0 +1,56 @@
+url: de/ratgeber/motorkontrollleuchte-leuchtet/
+cor: vm
+tela: 05-falhas
+titulo: Motorkontrollleuchte leuchtet: Was tun? Code auslesen
+descricao: Leuchtet die Motorkontrollleuchte dauerhaft gelb: ruhig weiterfahren und den Code auslesen. Blinkt sie: Gas weg und sicher anhalten. So geht es am iPhone.
+curto: Motorkontrollleuchte leuchtet: Was tun?
+resumo: Dauerhaft gelb oder blinkend, den Code mit dem iPhone auslesen und was beim Löschen verloren geht.
+h1: Motor&shy;kontroll&shy;leuchte leuchtet: <b>was tun, und den Code mit dem iPhone auslesen</b>
+---
+<p class="resposta"><strong>Kurz gesagt.</strong> Schauen Sie zuerst, ob sie blinkt. <strong>Leuchtet sie dauerhaft gelb</strong> und das Auto fährt normal, können Sie ruhig weiterfahren, den Code auslesen und einen Werkstatttermin machen. <strong>Blinkt sie</strong>, hat der Motor so starke Aussetzer, dass der Katalysator schnell Schaden nehmen kann. Gehen Sie vom Gas und halten Sie an, sobald es sicher möglich ist. Leuchtet zusätzlich eine rote Lampe für Öl oder Temperatur, halten Sie an und stellen den Motor ab.</p>
+
+<h2>Was welches Zeichen bedeutet</h2>
+<p>Das Motorsteuergerät schaltet die Leuchte ein, wenn es einen Defekt findet, der die Abgaswerte verschlechtern kann. Das kann ein schlecht geschlossener Tankdeckel sein, schlechter Kraftstoff, eine Zündspule oder ein Sensor. Die Leuchte sagt nicht, was es ist. Das sagt der Code im Steuergerät.</p>
+<ul class="cartoes">
+<li><h3>An bei Zündung, aus bei laufendem Motor</h3><p>Normal. Das Auto testet nur die Lampe.</p></li>
+<li><h3>Leuchtet dauerhaft gelb</h3><p>Es liegt ein bestätigter Fehler vor. Lesen Sie den Code aus und schieben Sie die Werkstatt nicht auf.</p></li>
+<li><h3>Blinkt gelb</h3><p>Starke Verbrennungsaussetzer: Unverbrannter Kraftstoff gelangt in den Katalysator. Halten Sie an, sobald es sicher ist.</p></li>
+<li><h3>Ging an und wieder aus</h3><p>Der Fehler ist eine Weile nicht mehr aufgetreten, der Code kann aber noch gespeichert sein. Auslesen lohnt sich.</p></li>
+</ul>
+
+<h2>Den Code mit dem iPhone auslesen</h2>
+<ol class="passos">
+<li><h3>Adapter einstecken</h3><p>Ein ELM327 mit Bluetooth LE, in die OBD2-Buchse. Haben Sie noch keinen, lesen Sie, <a href="{{guia:adaptador}}">welcher Adapter am iPhone funktioniert</a>.</p></li>
+<li><h3>Zündung einschalten, Auto im Stand</h3><p>Zum Auslesen darf der Motor aus sein oder laufen.</p></li>
+<li><h3>In OBDash verbinden</h3><p>Tippen Sie unter „Einstellungen“ auf die erste Zeile und dann auf „OBD2-Adapter suchen“.</p></li>
+<li><h3>Den Tab „Fehler“ öffnen</h3><p>Startet das Auslesen nicht von selbst, tippen Sie auf „Jetzt auslesen“. Es dauert ein paar Sekunden.</p></li>
+<li><h3>Den Code antippen</h3><p>Die App zeigt, was er bedeutet, seinen Status und die Freeze-Frame-Daten, also Werte wie Drehzahl und Temperatur im Moment des Fehlers.</p></li>
+</ol>
+[[tela 05-falhas | OBDash-Ansicht „Fehler“ mit den Codes P0299 bestätigt, P0171 anstehend, P1336 bestätigt und U0415 bestätigt. | Vier Codes im Fehlersimulator der App. Diese Ansicht können Sie auch ohne Auto öffnen.]]
+
+<h2>Den Code verstehen, Zeichen für Zeichen</h2>
+<p>Nehmen Sie den P0299 aus der Ansicht, „Ladedruck unter dem Sollwert“:</p>
+<dl class="partes">
+<div><dt>P</dt><dd>Das System. P steht für Motor und Getriebe, C für Fahrwerk, B für Karosserie und U für die Kommunikation zwischen Steuergeräten.</dd></div>
+<div><dt>0</dt><dd>Ein genormter Code, bei allen Marken gleich. Eine 1 wie bei P1336 heißt: Code des Herstellers, und die Bedeutung ändert sich von Marke zu Marke.</dd></div>
+<div><dt>299</dt><dd>Der Fehler selbst. Hier liefert der Turbo weniger Druck, als das Steuergerät anfordert.</dd></div>
+</dl>
+<p>Achten Sie auch auf den Status. <strong>Bestätigt</strong>: Das Steuergerät hat die Leuchte eingeschaltet oder kann sie einschalten. <strong>Anstehend</strong>: vor Kurzem aufgetreten und noch nicht bestätigt. <strong>Permanent</strong>: Nur das Steuergerät selbst löscht ihn, sobald sein eigener Test bestanden ist.</p>
+[[tela 05-falha-detalhe | Details zum Code P0299 in OBDash mit häufigen Ursachen, dem meldenden Steuergerät und den Freeze-Frame-Daten. | Die Details zum P0299 mit häufigen Ursachen und den Freeze-Frame-Daten.]]
+
+<h2>Der Code nennt ein Symptom, kein Teil</h2>
+<p>P0171 heißt: Das Gemisch ist zu mager. Die Ursache kann Falschluft sein, zu wenig Kraftstoffdruck oder ein verschmutzter Sensor. Das erste Teil aus der Suche zu tauschen, ohne zu messen, ist teures Raten. Nehmen Sie Code und Freeze-Frame-Daten mit in die Werkstatt: Unter „Fehler“ stellt „An die Werkstatt senden“ den Text zusammen.</p>
+
+<h2>Kann ich die Leuchte mit der App ausschalten?</h2>
+<p>Bei ausgeschaltetem Motor können Sie Abgascodes löschen. Vorher sollten Sie wissen, was passiert:</p>
+<ul>
+<li><strong>Löschen repariert nichts.</strong> Besteht der Defekt weiter, kommt der Code zurück.</li>
+<li><strong>Das Steuergerät verliert die Freeze-Frame-Daten</strong>, die bei der Suche helfen. OBDash behält eine Kopie unter Fehler › Kopien.</li>
+<li><strong>Die Abgastests beginnen von vorn.</strong> Eine Abgasuntersuchung direkt danach kann scheitern. Löschen Sie also nicht kurz vor der HU.</li>
+<li><strong>Airbag-Codes werden nicht gelöscht</strong>, aus Sicherheitsgründen.</li>
+</ul>
+<p>Geht das Auto in die Werkstatt, löschen Sie am besten gar nichts.</p>
+[[tela 12-apagar | OBDash-Ansicht „Code löschen“ mit den Hinweisen, dass eine Kopie bleibt, dass der Code zurückkommen kann und dass die Abgastests von vorn beginnen. | Die App erklärt, was verloren geht, bevor sie um Bestätigung bittet.]]
+
+<h2>Leuchte an, aber kein Code</h2>
+<p>Das kommt vor. Das genormte OBD2 deckt ab, was die Abgase betrifft. Ein Teil der Fehler steht nur in den Herstellercodes oder in anderen Steuergeräten. OBDash versucht, auch die Herstellercodes zu lesen. Bleibt die Leuchte an und es erscheint nichts, zeigt nur ein Diagnosegerät der Marke in der Werkstatt die Ursache.</p>

@@ -1,0 +1,50 @@
+url: en/guides/obd2-adapter-iphone/
+cor: az
+tela: 10-conexao
+titulo: OBD2 Adapter for iPhone: Which ELM327 Works, and Fixes
+descricao: iPhone needs an ELM327 adapter with Bluetooth LE (BLE or 4.0). How to spot one in a listing, and how to find what’s wrong when it isn’t working.
+curto: Which OBD2 adapter works with iPhone
+resumo: BLE, classic Bluetooth or Wi-Fi: how to spot the right one and what to check when it won’t connect.
+h1: OBD2 adapter for iPhone: <b>which one works, and what to do when it won’t connect</b>
+---
+<p class="resposta"><strong>Short answer.</strong> For OBDash, you need an ELM327-type adapter with <strong>Bluetooth LE</strong>, which listings also call BLE or Bluetooth 4.0. Classic Bluetooth adapters are made for Android, and Wi-Fi ones don’t work with OBDash. And don’t pair it in iPhone Settings: the app is what finds the adapter.</p>
+
+<h2>BLE, classic Bluetooth or Wi-Fi</h2>
+<p>From the outside they look the same: a small box that plugs into the diagnostic port. The difference is how it talks to your phone.</p>
+<ul class="cartoes">
+<li><h3>Bluetooth LE <em class="sim">works</em></h3><p>The listing says BLE, Bluetooth LE or Bluetooth 4.0. It works with iPhone, and your phone stays online as usual.</p></li>
+<li><h3>Classic Bluetooth <em class="nao">doesn’t work</em></h3><p>The listing says Bluetooth 2.0, 2.1 or 3.0, or “Android only”. On iPhone, apps can only exchange data over this kind of Bluetooth with Apple-certified accessories, and ordinary ELM327 adapters aren’t certified.</p></li>
+<li><h3>Wi-Fi <em class="nao">not with OBDash</em></h3><p>The adapter creates its own network, and the iPhone has to join it. It works in apps built for that. OBDash only uses Bluetooth LE.</p></li>
+</ul>
+
+<h2>How to spot the right one before you buy</h2>
+<ul>
+<li><strong>Look for “BLE”, “Bluetooth LE” or “Bluetooth 4.0”</strong> in the description, not just the title.</li>
+<li><strong>“iPhone compatible” isn’t enough.</strong> Wi-Fi adapters say that too.</li>
+<li><strong>Be wary of a 1234 or 0000 PIN.</strong> Asking for a PIN to pair is typical of classic Bluetooth.</li>
+<li><strong>It only says “Bluetooth 5.0”?</strong> Ask the seller whether it supports BLE. The version number alone doesn’t guarantee it.</li>
+</ul>
+<p>Not sure? Try the <a href="{{inicial}}#adapter">adapter check</a> on the home page.</p>
+
+<h2>ELM327 not working with your iPhone? Find where it stops</h2>
+<p>Connecting takes four steps. The one where it stops tells you which side the problem is on: the adapter, the iPhone or the car.</p>
+<ol class="passos">
+<li><h3>The adapter powers up</h3><p>It takes power from the OBD2 port. Push it all the way in and turn on the ignition. If it has a light and the light stays off, unplug it and try again.</p></li>
+<li><h3>The iPhone sees the adapter</h3><p>In OBDash, open Settings, tap the first row and then “Find OBD2 adapter”. Nothing there? Tap “Show all devices”, which lists everything nearby that uses Bluetooth LE. If it’s still missing, with the ignition on and you in the car, three causes are left: the adapter is classic or Wi-Fi, it has no power, or it’s already connected to another app or phone.</p></li>
+<li><h3>The adapter answers the app</h3><p>If the app says the device has no data channel compatible with ELM327, you tapped something else, such as headphones, or the adapter isn’t that type. Close other car apps too: the adapter talks to one at a time.</p></li>
+<li><h3>The car answers the adapter</h3><p>On the first connection, the adapter looks for the car’s protocol, which can take up to 15 seconds. If the app says the adapter couldn’t talk to the car, Bluetooth is fine. Check the ignition, the plug and the car itself.</p></li>
+</ol>
+<p>Also check that Bluetooth is on and allowed for OBDash in iPhone Settings.</p>
+[[tela 10-conexao | OBDash Connection screen, with the options Find OBD2 adapter, Show all devices and two simulators. | The Connection screen. The first two options look for the adapter; the two below work without a car.]]
+
+<h2>Do I need to pair it in iPhone Settings?</h2>
+<p>No. Bluetooth LE skips that step, and the adapter may not even show up in the Settings list. That doesn’t mean it’s faulty. Always search from inside the app.</p>
+
+<h2>It connects, but some data is missing</h2>
+<p>That’s the car, not the adapter. Each model reports different data, and none reports everything. In Settings › All data, OBDash shows what yours responded with. Boost, for example, only shows up if the car reports manifold pressure.</p>
+
+<h2>Does my car have OBD2?</h2>
+<p>In the United States, cars and light trucks from model year 1996 on have it. In the European Union it became mandatory for new gasoline cars in 2001 and for diesels in 2004. Older cars may use a similar plug that doesn’t follow the standard, and old diesels with mechanical injection have no engine ECU to answer.</p>
+
+<h2>You can try it without an adapter</h2>
+<p>On the same Connection screen, OBDash has two simulators: one replays a real recorded drive, including a 0–100 km/h run, and the other imitates a car with fault codes. You can get to know the app before buying anything.</p>

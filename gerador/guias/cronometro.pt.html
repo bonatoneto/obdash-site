@@ -1,0 +1,51 @@
+url: guias/medir-0-a-100-iphone/
+cor: ab
+tela: 04-puxada
+titulo: Como medir 0 a 100 com o iPhone: GPS, OBD2 e precisão
+descricao: Meça o 0 a 100 km/h com o iPhone pela velocidade do carro (OBD2) ou pelo GPS. Veja o que muda o tempo e como comparar. Só em local fechado e autorizado.
+curto: Como medir 0 a 100 com o iPhone
+resumo: GPS ou OBD2, o passo a passo, como ler o resultado e o que muda o tempo.
+h1: Como medir 0 a 100 <b>com o iPhone</b>
+---
+<p class="perigo"><strong>Só em local fechado, seguro e autorizado. Nunca em via pública.</strong> Uma pista com evento aberto a carros de rua é o lugar certo.</p>
+<p class="resposta"><strong>Resposta curta.</strong> Há dois jeitos: pelo GPS do iPhone, sem acessório, ou pela velocidade que o próprio carro informa, com um adaptador OBD2. O OBDash usa o segundo. O cronômetro começa sozinho quando o carro se move, para nos 100 km/h e mostra o tempo com a margem de ±0,1 s, o gráfico de boost e RPM e a sua melhor marca.</p>
+
+<h2>GPS ou OBD2: o que cada um mede</h2>
+<ul class="cartoes">
+<li><h3>GPS do iPhone</h3><p>Mede a velocidade em relação ao chão e não precisa de acessório. Mas a posição costuma chegar perto de uma vez por segundo e com atraso, e piora com prédios e cobertura.</p></li>
+<li><h3>OBD2 do carro</h3><p>Mede pela rotação das rodas e chega várias vezes por segundo, junto com RPM e boost. Mas pneu de outra medida, gasto ou murcho muda o número.</p></li>
+<li><h3>Velocímetro filmado</h3><p>É o menos confiável: o ponteiro costuma marcar um pouco mais que a velocidade real, e o tempo sai melhor do que é.</p></li>
+</ul>
+<p>O OBDash cronometra pelo OBD2 e usa o GPS para conferir. Com a localização ligada, ele compara as duas velocidades quando você anda em ritmo constante, acima de 40 km/h. Depois de cinco trechos assim, passa a corrigir a velocidade do carro.</p>
+
+<h2>Passo a passo</h2>
+<ol class="passos">
+<li><h3>Prepare tudo com o carro parado</h3><p>Prenda o iPhone num suporte e conecte o adaptador. Se não tem um, veja <a href="{{guia:adaptador}}">qual funciona no iPhone</a>.</p></li>
+<li><h3>Abra a aba Puxada e escolha 0–100</h3><p>A tela mostra se o adaptador está conectado e a precisão do GPS.</p></li>
+<li><h3>Toque em “Preparar puxada”</h3><p>Pare o carro por completo. O app avisa que está aguardando a largada.</p></li>
+<li><h3>Acelere</h3><p>O cronômetro começa sozinho quando o carro se move e para nos 100 km/h. Não precisa tocar em nada: olhe para a pista.</p></li>
+<li><h3>Veja o resultado depois de parar</h3><p>A medição fica salva no histórico.</p></li>
+</ol>
+[[tela 11-preparar | Aba Puxada do OBDash com as opções 0–100, 0–60, 0–200, 60–100, 80–120, 1/8 e 1/4 de milha e o aviso de usar somente em local fechado e autorizado. | A aba Puxada antes da largada.]]
+
+<h2>Como ler o resultado</h2>
+<p>Na tela do exemplo, o carro fez 9,20 s, em 155 m, com 1,27 bar de boost máximo. A linha pequena embaixo do gráfico diz quanto dá para confiar no número:</p>
+<ul>
+<li><strong>Margem de ±0,1 s.</strong> Uma diferença menor que isso entre duas puxadas não quer dizer nada. Repetimos a mesma largada gravada cinco vezes no simulador do app, e os tempos ficaram entre 9,15 e 9,20 s.</li>
+<li><strong>Com ou sem correção pelo GPS.</strong> Mostra se a velocidade do carro foi corrigida.</li>
+<li><strong>Segundos rastejando.</strong> Se o carro anda devagarinho antes de você acelerar, esse tempo fica de fora. No exemplo, foi 0,5 s.</li>
+</ul>
+<p>No gráfico, as quedas de boost são as trocas de marcha. É ali que muito tempo se ganha ou se perde.</p>
+[[tela 04-puxada | Resultado de 0 a 100 no OBDash: 9,20 segundos, 101 km/h de velocidade final, 155 metros e 1,27 bar de boost máximo, com o gráfico de boost e RPM. | Um 0–100 medido no simulador do app.]]
+
+<h2>O que muda o tempo de uma puxada para outra</h2>
+<ul>
+<li><strong>Velocidade errada em 2%</strong> muda o 0–100 em cerca de 0,3 s. É o que um pneu de outra medida já faz.</li>
+<li><strong>A largada.</strong> Patinar ou sair devagar pesa mais que qualquer outra coisa.</li>
+<li><strong>O piso.</strong> Uma descida leve já melhora o tempo. Meça nos dois sentidos e use a média.</li>
+<li><strong>Peso e combustível.</strong> Compare com o mesmo número de pessoas e o tanque parecido.</li>
+<li><strong>Ar quente.</strong> Num carro turbo, várias puxadas seguidas esquentam o ar de admissão. Espere esfriar.</li>
+</ul>
+
+<h2>Para comparar, use a retomada</h2>
+<p>O 0–100 depende muito da largada. Para saber se uma mudança no carro fez efeito, as retomadas de 60–100 e 80–120 km/h dizem mais, porque o carro já está andando. O OBDash mede as duas, além de 0–60, 0–200 km/h, 1/8 e 1/4 de milha. O aviso é o mesmo: só em local fechado, seguro e autorizado, nunca em via pública.</p>

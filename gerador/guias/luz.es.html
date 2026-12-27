@@ -1,0 +1,56 @@
+url: es/guias/luz-check-engine-encendida/
+cor: vm
+tela: 05-falhas
+titulo: Luz de check engine encendida: qué hacer y leer el código
+descricao: Luz de check engine fija: sigue con calma y lee el código. Si parpadea, suelta el acelerador y detente en cuanto sea seguro. Cómo leerlo con el iPhone.
+curto: Luz de check engine encendida: qué hacer
+resumo: Fija o parpadeando, cómo leer el código con el iPhone y qué se pierde al borrarlo.
+h1: Luz de check engine encendida: <b>qué hacer y cómo leer el código con el iPhone</b>
+---
+<p class="resposta"><strong>Respuesta corta.</strong> Mira primero si parpadea. <strong>Encendida y fija</strong>, con el auto andando normal: puedes seguir con calma, leer el código y pedir cita en el taller. <strong>Parpadeando</strong>: el motor falla de un modo que puede dañar el catalizador en poco tiempo. Suelta el acelerador y detente en cuanto sea seguro. Si además se enciende una luz roja, de aceite o de temperatura, detente y apaga el motor.</p>
+
+<h2>Qué significa cada situación</h2>
+<p>El módulo del motor enciende esta luz, también llamada luz de motor o testigo de avería, cuando encuentra un defecto que puede aumentar las emisiones. Puede ser el tapón del tanque mal cerrado, combustible malo, una bobina o un sensor. La luz no dice cuál: lo dice el código guardado en el módulo.</p>
+<ul class="cartoes">
+<li><h3>Se enciende con el contacto y se apaga con el motor en marcha</h3><p>Normal. El auto solo prueba el foco.</p></li>
+<li><h3>Encendida y fija</h3><p>Hay un defecto confirmado. Lee el código y no dejes el taller para después.</p></li>
+<li><h3>Parpadea</h3><p>Falla de encendido grave: llega combustible sin quemar al catalizador. Detente en cuanto sea seguro.</p></li>
+<li><h3>Se encendió y se apagó sola</h3><p>El defecto no se repitió por un tiempo, pero el código puede seguir guardado. Vale la pena leerlo.</p></li>
+</ul>
+
+<h2>Cómo leer el código con el iPhone</h2>
+<ol class="passos">
+<li><h3>Conecta el adaptador</h3><p>Un ELM327 con Bluetooth LE, en el puerto OBD2. Si aún no tienes, mira <a href="{{guia:adaptador}}">qué adaptador funciona en el iPhone</a>.</p></li>
+<li><h3>Pon el contacto, con el auto detenido</h3><p>Para leer, el motor puede estar apagado o en marcha.</p></li>
+<li><h3>Conéctate desde OBDash</h3><p>En Ajustes, toca la primera fila y luego «Buscar adaptador OBD2».</p></li>
+<li><h3>Abre la pestaña Fallas</h3><p>Si la lectura no empieza sola, toca «Leer ahora». Tarda unos segundos.</p></li>
+<li><h3>Toca el código</h3><p>La app muestra qué significa, su situación y los datos del momento en que apareció la falla, como las RPM y la temperatura.</p></li>
+</ol>
+[[tela 05-falhas | Pantalla Fallas de OBDash con los códigos P0299 confirmado, P0171 pendiente, P1336 confirmado y U0415 confirmado. | Cuatro códigos en el simulador de fallas de la app. Puedes abrir esta misma pantalla sin estar en el auto.]]
+
+<h2>Cómo entender el código, letra por letra</h2>
+<p>Toma el P0299 de la pantalla, «presión del turbo por debajo de lo esperado»:</p>
+<dl class="partes">
+<div><dt>P</dt><dd>El sistema. P es motor y caja de cambios, C es chasis, B es carrocería y U es la comunicación entre módulos.</dd></div>
+<div><dt>0</dt><dd>Código estándar, igual en todas las marcas. Con 1, como en P1336, es del fabricante, y el significado cambia de una marca a otra.</dd></div>
+<div><dt>299</dt><dd>El defecto en sí. Aquí, el turbo entrega menos presión de la que pidió el módulo.</dd></div>
+</dl>
+<p>Mira también la situación. <strong>Confirmada</strong>: el módulo encendió la luz o puede encenderla. <strong>Pendiente</strong>: apareció hace poco y aún no se confirma. <strong>Permanente</strong>: solo la borra el propio módulo, cuando repite su prueba y sale bien.</p>
+[[tela 05-falha-detalhe | Detalle del código P0299 en OBDash, con las causas comunes, el módulo que lo informó y los datos del momento. | El detalle del P0299, con causas comunes y los datos del momento.]]
+
+<h2>El código señala el síntoma, no la pieza</h2>
+<p>El P0171 dice que la mezcla está pobre. La causa puede ser una entrada de aire, baja presión de combustible o un sensor sucio. Cambiar la primera pieza que sale en la búsqueda, sin medir, es gastar a ciegas. Lleva el código y los datos del momento al mecánico: en Fallas, el botón «Enviar al mecánico» prepara el texto.</p>
+
+<h2>¿Puedo apagar la luz con la app?</h2>
+<p>Con el motor apagado puedes borrar los códigos de emisiones. Antes, debes saber qué pasa:</p>
+<ul>
+<li><strong>Borrar no repara.</strong> Si el defecto sigue, el código vuelve.</li>
+<li><strong>El módulo pierde los datos del momento</strong>, que ayudan a encontrar la causa. OBDash guarda una copia en Fallas › Copias.</li>
+<li><strong>Las pruebas de emisiones vuelven a empezar.</strong> Una verificación o ITV justo después puede salir mal.</li>
+<li><strong>Los códigos de airbag no se borran</strong> con la app, por seguridad.</li>
+</ul>
+<p>Si el auto va al taller, lo mejor es no borrar nada.</p>
+[[tela 12-apagar | Pantalla Borrar código de OBDash, que avisa que se guarda una copia, que el código puede volver y que las pruebas de emisiones vuelven a empezar. | La app explica lo que se pierde antes de pedir la confirmación.]]
+
+<h2>Luz encendida y ningún código</h2>
+<p>Pasa. El OBD2 estándar cubre lo que afecta a las emisiones, y parte de los defectos queda solo en los códigos del fabricante o en otros módulos. OBDash también intenta leer los códigos del fabricante. Si la luz sigue encendida y no aparece nada, solo un escáner de la marca, en el taller, muestra la causa.</p>

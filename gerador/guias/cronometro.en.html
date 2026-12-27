@@ -1,0 +1,51 @@
+url: en/guides/measure-0-100-kmh-iphone/
+cor: ab
+tela: 04-puxada
+titulo: How to Measure 0–100 km/h With an iPhone | OBDash
+descricao: Time 0–100 km/h with an iPhone using the car’s own speed (OBD2) or GPS. What changes the result, and how to compare runs. Closed, authorized areas only.
+curto: How to measure 0–100 km/h with an iPhone
+resumo: GPS or OBD2, step by step, how to read the result and what changes the time.
+h1: How to measure 0–100 km/h <b>with an iPhone</b>
+---
+<p class="perigo"><strong>Only in a closed, safe and authorized area. Never on public roads.</strong> A track event open to road cars is the right place.</p>
+<p class="resposta"><strong>Short answer.</strong> There are two ways: the iPhone’s GPS, with no accessory, or the speed the car itself reports, through an OBD2 adapter. OBDash uses the second. The timer starts by itself when the car moves, stops at 100 km/h, and shows the time with a ±0.1 s margin, the boost and RPM chart and your best time.</p>
+
+<h2>GPS or OBD2: what each one measures</h2>
+<ul class="cartoes">
+<li><h3>iPhone GPS</h3><p>Measures speed over the ground and needs no accessory. But the position usually arrives about once a second, with a delay, and gets worse near buildings and under cover.</p></li>
+<li><h3>The car’s OBD2</h3><p>Measures wheel rotation and arrives several times a second, along with RPM and boost. But worn, underinflated or different-size tires change the number.</p></li>
+<li><h3>Filming the speedometer</h3><p>The least reliable: the needle usually reads a little above the real speed, so the time looks better than it is.</p></li>
+</ul>
+<p>OBDash times with OBD2 and uses GPS as a check. With location turned on, it compares the two speeds whenever you hold a steady pace above 40 km/h. After five of those stretches, it starts correcting the car’s speed.</p>
+
+<h2>Step by step</h2>
+<ol class="passos">
+<li><h3>Set everything up with the car stopped</h3><p>Put the iPhone in a mount and connect the adapter. If you don’t have one, see <a href="{{guia:adaptador}}">which one works with iPhone</a>.</p></li>
+<li><h3>Open the Run tab and choose 0–100</h3><p>The screen shows whether the adapter is connected and how precise the GPS is.</p></li>
+<li><h3>Tap “Get ready to run”</h3><p>Bring the car to a complete stop. The app tells you it’s waiting for the launch.</p></li>
+<li><h3>Accelerate</h3><p>The timer starts by itself when the car moves and stops at 100 km/h. There’s nothing to tap: keep your eyes on the track.</p></li>
+<li><h3>Check the result once you’ve stopped</h3><p>The run is saved in the history.</p></li>
+</ol>
+[[tela 11-preparar | OBDash Run tab with the options 0–100, 0–60, 0–200, 60–100, 80–120, 1/8 and 1/4 mile and the warning to use it only in a closed, authorized area. | The Run tab before the launch. All speeds are in km/h.]]
+
+<h2>How to read the result</h2>
+<p>In the example, the car took 9.15 s, over 154 m, with a maximum boost of 1.27 bar. The small print under the chart tells you how far to trust the number:</p>
+<ul>
+<li><strong>±0.1 s margin.</strong> A smaller difference than that between two runs means nothing. We replayed the same recorded launch five times in the app’s simulator, and the times fell between 9.15 and 9.20 s.</li>
+<li><strong>With or without GPS correction.</strong> Shows whether the car’s speed was corrected.</li>
+<li><strong>Seconds of creeping.</strong> If the car rolls slowly before you accelerate, that time isn’t counted. In the example, it was 0.6 s.</li>
+</ul>
+<p>On the chart, the drops in boost are the gear changes. That’s where a lot of time is won or lost.</p>
+[[tela 04-puxada | 0–100 km/h result in OBDash: 9.15 seconds, 101 km/h final speed, 154 meters and 1.27 bar maximum boost, with the boost and RPM chart. | A 0–100 km/h run timed in the app’s simulator.]]
+
+<h2>What changes the time from one run to the next</h2>
+<ul>
+<li><strong>Speed off by 2%</strong> changes the 0–100 time by about 0.3 s. A different tire size is enough to do that.</li>
+<li><strong>The launch.</strong> Wheelspin or a slow start matters more than anything else.</li>
+<li><strong>The surface.</strong> Even a slight downhill improves the time. Measure in both directions and take the average.</li>
+<li><strong>Weight and fuel.</strong> Compare runs with the same number of people and a similar fuel level.</li>
+<li><strong>Hot air.</strong> In a turbo car, several runs in a row heat up the intake air. Let it cool down.</li>
+</ul>
+
+<h2>To compare, use a rolling run</h2>
+<p>0–100 km/h depends a lot on the launch. To find out whether a change to the car made a difference, rolling runs from 60–100 and 80–120 km/h tell you more, because the car is already moving. OBDash times both, plus 0–200 km/h and the 1/8 and 1/4 mile. The same warning applies: only in a closed, safe and authorized area, never on public roads.</p>

@@ -1,0 +1,51 @@
+url: fr/guides/mesurer-0-a-100-iphone/
+cor: ab
+tela: 04-puxada
+titulo: Mesurer le 0 à 100 km/h avec un iPhone : GPS ou OBD2 ?
+descricao: Chronométrez le 0 à 100 km/h avec un iPhone, par la vitesse de la voiture (OBD2) ou le GPS. Ce qui change le temps. Uniquement en lieu fermé et autorisé.
+curto: Mesurer le 0 à 100 avec un iPhone
+resumo: GPS ou OBD2, les étapes, comment lire le résultat et ce qui change le temps.
+h1: Mesurer le 0 à 100 km/h <b>avec un iPhone</b>
+---
+<p class="perigo"><strong>Uniquement dans un lieu fermé, sûr et autorisé. Jamais sur la voie publique.</strong> Une journée circuit ouverte aux voitures de route est le bon endroit.</p>
+<p class="resposta"><strong>Réponse courte.</strong> Il y a deux façons : le GPS de l’iPhone, sans accessoire, ou la vitesse que la voiture indique elle-même, avec un adaptateur OBD2. OBDash utilise la seconde. Le chrono démarre tout seul quand la voiture bouge, s’arrête à 100 km/h et affiche le temps avec une marge de ±0,1 s, la courbe de boost et de régime et votre meilleur temps.</p>
+
+<h2>GPS ou OBD2 : ce que chacun mesure</h2>
+<ul class="cartoes">
+<li><h3>GPS de l’iPhone</h3><p>Il mesure la vitesse par rapport au sol, sans accessoire. Mais la position arrive en général une fois par seconde environ, avec du retard, et se dégrade près des immeubles ou sous un toit.</p></li>
+<li><h3>OBD2 de la voiture</h3><p>Il mesure la rotation des roues, plusieurs fois par seconde, avec le régime et le boost. Mais un pneu d’une autre taille, usé ou sous-gonflé change le chiffre.</p></li>
+<li><h3>Compteur filmé</h3><p>C’est le moins fiable : l’aiguille indique en général un peu plus que la vitesse réelle, et le temps paraît meilleur qu’il ne l’est.</p></li>
+</ul>
+<p>OBDash chronomètre avec l’OBD2 et se sert du GPS pour vérifier. Localisation activée, il compare les deux vitesses quand vous roulez à allure constante, au-dessus de 40 km/h. Après cinq passages de ce type, il commence à corriger la vitesse de la voiture.</p>
+
+<h2>Étape par étape</h2>
+<ol class="passos">
+<li><h3>Préparez tout à l’arrêt</h3><p>Fixez l’iPhone sur un support et connectez l’adaptateur. Si vous n’en avez pas, voyez <a href="{{guia:adaptador}}">lequel fonctionne avec l’iPhone</a>.</p></li>
+<li><h3>Ouvrez l’onglet Sprint et choisissez 0–100</h3><p>L’écran indique si l’adaptateur est connecté et la précision du GPS.</p></li>
+<li><h3>Touchez « Préparer le sprint »</h3><p>Arrêtez complètement la voiture. L’app indique qu’elle attend le départ.</p></li>
+<li><h3>Accélérez</h3><p>Le chrono démarre tout seul quand la voiture bouge et s’arrête à 100 km/h. Il n’y a rien à toucher : regardez la piste.</p></li>
+<li><h3>Lisez le résultat une fois arrêté</h3><p>La mesure est gardée dans l’historique.</p></li>
+</ol>
+[[tela 11-preparar | Onglet Sprint d’OBDash avec les options 0–100, 0–60, 0–200, 60–100, 80–120, 1/8 et 1/4 de mile et l’avertissement de ne l’utiliser que dans un lieu fermé et autorisé. | L’onglet Sprint avant le départ.]]
+
+<h2>Lire le résultat</h2>
+<p>Dans l’exemple, la voiture a mis 9,18 s, sur 155 m, avec 1,27 bar de boost maximal. La petite ligne sous la courbe dit quelle confiance accorder au chiffre :</p>
+<ul>
+<li><strong>Marge de ±0,1 s.</strong> Un écart plus petit entre deux sprints ne veut rien dire. Nous avons rejoué cinq fois le même départ enregistré dans le simulateur de l’app : les temps vont de 9,15 à 9,20 s.</li>
+<li><strong>Avec ou sans correction par le GPS.</strong> Indique si la vitesse de la voiture a été corrigée.</li>
+<li><strong>Secondes à avancer au pas.</strong> Si la voiture roule doucement avant que vous accélériez, ce temps n’est pas compté. Dans l’exemple, c’est 0,6 s.</li>
+</ul>
+<p>Sur la courbe, les chutes de boost sont les changements de rapport. C’est là que se gagne ou se perd beaucoup de temps.</p>
+[[tela 04-puxada | Résultat du 0 à 100 dans OBDash : 9,18 secondes, 101 km/h de vitesse finale, 155 mètres et 1,27 bar de boost maximal, avec la courbe de boost et de régime. | Un 0–100 mesuré dans le simulateur de l’app.]]
+
+<h2>Ce qui change le temps d’un sprint à l’autre</h2>
+<ul>
+<li><strong>Une erreur de 2% sur la vitesse</strong> change le 0–100 d’environ 0,3 s. Un pneu d’une autre taille suffit.</li>
+<li><strong>Le départ.</strong> Patiner ou partir trop doucement compte plus que tout le reste.</li>
+<li><strong>Le sol.</strong> Une légère descente améliore déjà le temps. Mesurez dans les deux sens et prenez la moyenne.</li>
+<li><strong>Le poids et le carburant.</strong> Comparez avec le même nombre de personnes et un réservoir au même niveau.</li>
+<li><strong>L’air chaud.</strong> Sur une voiture turbo, plusieurs sprints de suite chauffent l’air d’admission. Laissez refroidir.</li>
+</ul>
+
+<h2>Pour comparer, préférez les reprises</h2>
+<p>Le 0–100 dépend beaucoup du départ. Pour savoir si une modification a eu un effet, les reprises 60–100 et 80–120 km/h en disent plus, car la voiture roule déjà. OBDash mesure les deux, ainsi que le 0–60, le 0–200 km/h, le 1/8 et le 1/4 de mile. L’avertissement reste le même : uniquement dans un lieu fermé, sûr et autorisé, jamais sur la voie publique.</p>

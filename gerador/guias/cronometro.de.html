@@ -1,0 +1,51 @@
+url: de/ratgeber/0-100-messen-iphone/
+cor: ab
+tela: 04-puxada
+titulo: 0–100 messen mit dem iPhone: GPS, OBD2 und Genauigkeit
+descricao: 0–100 km/h mit dem iPhone messen, über das Tempo des Autos (OBD2) oder GPS. Was die Zeit verändert. Nur an einem abgesperrten und genehmigten Ort.
+curto: 0–100 mit dem iPhone messen
+resumo: GPS oder OBD2, Schritt für Schritt, das Ergebnis lesen und was die Zeit verändert.
+h1: 0–100 messen <b>mit dem iPhone</b>
+---
+<p class="perigo"><strong>Nur an einem abgesperrten, sicheren und genehmigten Ort. Nie auf öffentlichen Straßen.</strong> Ein Trackday für Straßenautos ist der richtige Rahmen.</p>
+<p class="resposta"><strong>Kurz gesagt.</strong> Es gibt zwei Wege: das GPS des iPhone, ohne Zubehör, oder das Tempo, das das Auto selbst meldet, über einen OBD2-Adapter. OBDash nutzt den zweiten. Die Zeitmessung startet von selbst, sobald sich das Auto bewegt, stoppt bei 100 km/h und zeigt die Zeit mit ±0,1 s Toleranz, das Diagramm mit Ladedruck und Drehzahl und Ihre Bestzeit.</p>
+
+<h2>GPS oder OBD2: was beide messen</h2>
+<ul class="cartoes">
+<li><h3>GPS des iPhone</h3><p>Misst das Tempo über Grund und braucht kein Zubehör. Die Position kommt aber meist nur etwa einmal pro Sekunde und mit Verzögerung, und in der Nähe von Gebäuden oder unter Dächern wird sie ungenauer.</p></li>
+<li><h3>OBD2 des Autos</h3><p>Misst die Drehung der Räder, mehrmals pro Sekunde, zusammen mit Drehzahl und Ladedruck. Reifen in anderer Größe, abgefahrene Reifen oder zu wenig Luft verändern aber den Wert.</p></li>
+<li><h3>Tacho filmen</h3><p>Am wenigsten zuverlässig: Die Nadel zeigt meist etwas mehr als das echte Tempo, und die Zeit wirkt besser, als sie ist.</p></li>
+</ul>
+<p>OBDash misst über OBD2 und nutzt GPS zur Kontrolle. Ist der Standort eingeschaltet, vergleicht die App beide Werte, wenn Sie gleichmäßig schneller als 40 km/h fahren. Nach fünf solchen Abschnitten korrigiert sie das Tempo des Autos.</p>
+
+<h2>Schritt für Schritt</h2>
+<ol class="passos">
+<li><h3>Alles im Stand vorbereiten</h3><p>Setzen Sie das iPhone in eine Halterung und verbinden Sie den Adapter. Haben Sie keinen, lesen Sie, <a href="{{guia:adaptador}}">welcher am iPhone funktioniert</a>.</p></li>
+<li><h3>Den Tab „Sprint“ öffnen und 0–100 wählen</h3><p>Die Ansicht zeigt, ob der Adapter verbunden ist und wie genau das GPS arbeitet.</p></li>
+<li><h3>Auf „Sprint vorbereiten“ tippen</h3><p>Halten Sie ganz an. Die App meldet, dass sie auf den Start wartet.</p></li>
+<li><h3>Beschleunigen</h3><p>Die Zeitmessung startet von selbst, sobald sich das Auto bewegt, und stoppt bei 100 km/h. Sie müssen nichts antippen: Schauen Sie auf die Strecke.</p></li>
+<li><h3>Das Ergebnis nach dem Anhalten ansehen</h3><p>Die Messung bleibt im Verlauf gespeichert.</p></li>
+</ol>
+[[tela 11-preparar | Tab „Sprint“ in OBDash mit den Optionen 0–100, 0–60, 0–200, 60–100, 80–120, 1/8 und 1/4 Meile und dem Hinweis, nur auf abgesperrtem, zugelassenem Gelände zu messen. | Der Tab „Sprint“ vor dem Start.]]
+
+<h2>Das Ergebnis lesen</h2>
+<p>Im Beispiel brauchte das Auto 9,20 s auf 154 m, mit maximal 1,27 bar Ladedruck. Die kleine Zeile unter dem Diagramm sagt, wie weit Sie der Zahl trauen können:</p>
+<ul>
+<li><strong>Toleranz ±0,1 s.</strong> Ein kleinerer Unterschied zwischen zwei Sprints bedeutet nichts. Wir haben denselben aufgezeichneten Start fünfmal im Simulator der App abgespielt, und die Zeiten lagen zwischen 9,15 und 9,20 s.</li>
+<li><strong>Mit oder ohne GPS-Korrektur.</strong> Zeigt, ob das Tempo des Autos korrigiert wurde.</li>
+<li><strong>Sekunden im Kriechen.</strong> Rollt das Auto langsam, bevor Sie beschleunigen, zählt diese Zeit nicht. Im Beispiel waren es 0,5 s.</li>
+</ul>
+<p>Im Diagramm sind die Einbrüche beim Ladedruck die Gangwechsel. Dort gewinnt oder verliert man viel Zeit.</p>
+[[tela 04-puxada | Ergebnis 0–100 in OBDash: 9,20 Sekunden, 100 km/h Endtempo, 154 Meter und maximal 1,27 bar Ladedruck, mit dem Diagramm für Ladedruck und Drehzahl. | Ein Sprint 0–100, gemessen im Simulator der App.]]
+
+<h2>Was die Zeit von Sprint zu Sprint verändert</h2>
+<ul>
+<li><strong>Ein Tempofehler von 2%</strong> verändert 0–100 um etwa 0,3 s. Dafür reicht schon eine andere Reifengröße.</li>
+<li><strong>Der Start.</strong> Durchdrehende Räder oder ein zögerlicher Start zählen mehr als alles andere.</li>
+<li><strong>Die Strecke.</strong> Schon ein leichtes Gefälle verbessert die Zeit. Messen Sie in beide Richtungen und nehmen Sie den Mittelwert.</li>
+<li><strong>Gewicht und Kraftstoff.</strong> Vergleichen Sie mit gleich vielen Personen und ähnlich vollem Tank.</li>
+<li><strong>Heiße Luft.</strong> Beim Turbo heizen mehrere Sprints hintereinander die Ansaugluft auf. Lassen Sie das Auto abkühlen.</li>
+</ul>
+
+<h2>Zum Vergleichen besser die Elastizität</h2>
+<p>0–100 hängt stark vom Start ab. Ob eine Änderung am Auto etwas gebracht hat, zeigen 60–100 und 80–120 km/h besser, weil das Auto dann schon rollt. OBDash misst beides, dazu 0–60, 0–200 km/h, 1/8 und 1/4 Meile. Es gilt derselbe Hinweis: nur an einem abgesperrten, sicheren und genehmigten Ort, nie auf öffentlichen Straßen.</p>

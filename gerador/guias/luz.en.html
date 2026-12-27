@@ -1,0 +1,56 @@
+url: en/guides/check-engine-light-iphone/
+cor: vm
+tela: 05-falhas
+titulo: Check Engine Light On: Read the Code With Your iPhone
+descricao: Steady check engine light: drive gently and read the code. Flashing: ease off and stop as soon as it’s safe. How to read and understand it with an iPhone.
+curto: Check engine light on: what to do
+resumo: Steady or flashing, how to read the code with your iPhone, and what you lose when you clear it.
+h1: Check engine light on: <b>what to do, and how to read the code with your iPhone</b>
+---
+<p class="resposta"><strong>Short answer.</strong> First, see whether it’s flashing. <strong>On but not flashing</strong>, and the car drives normally: you can carry on gently, read the code and book a shop. <strong>Flashing</strong>: the engine is misfiring badly enough to damage the catalytic converter. Ease off the gas and stop as soon as it’s safe. If a red oil or temperature light comes on too, stop and turn the engine off.</p>
+
+<h2>What each situation means</h2>
+<p>The engine’s computer turns this light on when it finds a problem that could raise the car’s emissions. It could be a loose gas cap, bad fuel, an ignition coil or a sensor. The light doesn’t say which one. The code stored in the computer does.</p>
+<ul class="cartoes">
+<li><h3>On with the ignition, off once the engine runs</h3><p>Normal. The car is just testing the bulb.</p></li>
+<li><h3>On, not flashing</h3><p>There’s a confirmed fault. Read the code and don’t put off the visit to the shop.</p></li>
+<li><h3>Flashing</h3><p>A severe misfire: unburned fuel is reaching the catalytic converter, and that <a href="https://ww2.arb.ca.gov/resources/fact-sheets/board-diagnostic-ii-obd-ii-systems-fact-sheet">can damage it</a>. Stop as soon as it’s safe.</p></li>
+<li><h3>It came on, then went off</h3><p>The fault hasn’t come back for a while, but the code may still be stored. It’s worth reading.</p></li>
+</ul>
+
+<h2>How to read the code with your iPhone</h2>
+<ol class="passos">
+<li><h3>Plug in the adapter</h3><p>An ELM327 with Bluetooth LE, in the OBD2 port. Don’t have one yet? See <a href="{{guia:adaptador}}">which adapter works with iPhone</a>.</p></li>
+<li><h3>Turn on the ignition with the car stopped</h3><p>You can read codes with the engine off or running.</p></li>
+<li><h3>Connect in OBDash</h3><p>In Settings, tap the first row and then “Find OBD2 adapter”.</p></li>
+<li><h3>Open the Faults tab</h3><p>If the reading doesn’t start by itself, tap “Read now”. It takes a few seconds.</p></li>
+<li><h3>Tap the code</h3><p>The app shows what it means, its status and the freeze frame: engine speed, temperature and other data from the moment the fault appeared.</p></li>
+</ol>
+[[tela 05-falhas | OBDash Faults screen with the codes P0299 confirmed, P0171 pending, P1336 confirmed and U0415 confirmed. | Four codes in the app’s fault simulator. You can open this same screen without being in the car.]]
+
+<h2>What the letters and digits mean</h2>
+<p>Take the P0299 on the screen, “turbo underboost”:</p>
+<dl class="partes">
+<div><dt>P</dt><dd>The system. P is engine and transmission, C is chassis, B is body, and U is communication between the car’s computers.</dd></div>
+<div><dt>0</dt><dd>A standard code, the same for every make. A 1, as in P1336, means it belongs to the manufacturer, and the meaning changes from one make to another.</dd></div>
+<div><dt>299</dt><dd>The fault itself. Here, the turbo is delivering less pressure than the computer asked for.</dd></div>
+</dl>
+<p>Look at the status too. <strong>Confirmed</strong>: the computer has turned the light on, or can. <strong>Pending</strong>: it appeared recently and isn’t confirmed yet. <strong>Permanent</strong>: only the car’s computer can clear it, after its own test passes.</p>
+[[tela 05-falha-detalhe | Detail of code P0299 in OBDash, with common causes, the ECU that reported it and the freeze frame data. | The detail of P0299, with common causes and the freeze frame.]]
+
+<h2>The code points to a symptom, not a part</h2>
+<p>P0171 says the mixture is lean. The cause could be an air leak, low fuel pressure or a dirty sensor. Replacing the first part a search suggests, without measuring, is guesswork. Take the code and the freeze frame to your mechanic: in Faults, “Send to mechanic” puts the text together for you.</p>
+
+<h2>Can I turn the light off with the app?</h2>
+<p>With the engine off, you can clear emissions codes. Before you do, know what happens:</p>
+<ul>
+<li><strong>Clearing doesn’t fix anything.</strong> If the problem is still there, the code comes back.</li>
+<li><strong>The car loses the freeze frame</strong>, which helps find the cause. OBDash keeps a copy in Faults › Copies.</li>
+<li><strong>The emissions tests start over.</strong> An inspection or smog check right afterwards may fail.</li>
+<li><strong>Airbag codes aren’t cleared</strong> by the app, for safety.</li>
+</ul>
+<p>If the car is going to the shop, it’s best not to clear anything.</p>
+[[tela 12-apagar | OBDash Clear code screen, warning that a copy is saved, that the code may come back and that the emissions tests start over. | The app explains what you lose before asking you to confirm.]]
+
+<h2>Check engine light on, but no codes</h2>
+<p>It happens. Standard OBD2 covers what affects emissions, and some faults are only stored as manufacturer codes or in other computers. OBDash tries to read manufacturer codes too. If the light stays on and nothing shows up, only a manufacturer scan tool, at a shop, can show the cause.</p>

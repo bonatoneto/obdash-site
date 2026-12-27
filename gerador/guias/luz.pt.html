@@ -1,0 +1,56 @@
+url: guias/luz-da-injecao-acesa/
+cor: vm
+tela: 05-falhas
+titulo: Luz da injeção acesa: o que fazer e como ler o código
+descricao: Luz da injeção acesa sem piscar: siga com calma e leia o código. Piscando: alivie o pé e pare assim que for seguro. Veja como ler e entender o código.
+curto: Luz da injeção acesa: o que fazer
+resumo: O que muda quando ela pisca, como ler o código pelo iPhone e o que se perde ao apagar.
+h1: Luz da injeção acesa: <b>o que fazer e como ler o código pelo iPhone</b>
+---
+<p class="resposta"><strong>Resposta curta.</strong> Veja primeiro se ela pisca. <strong>Acesa sem piscar</strong>, com o carro andando normal: dá para seguir com calma, ler o código e marcar a oficina. <strong>Piscando</strong>: o motor está falhando de um jeito que pode estragar o catalisador em pouco tempo. Alivie o acelerador e pare assim que for seguro. Se acender junto uma luz vermelha, de óleo ou de temperatura, pare e desligue o motor.</p>
+
+<h2>O que cada situação quer dizer</h2>
+<p>A central do motor acende essa luz quando encontra um defeito que pode aumentar a poluição do carro. Pode ser a tampa do tanque mal fechada, combustível ruim, uma bobina, um sensor. A luz não diz qual: quem diz é o código guardado na central.</p>
+<ul class="cartoes">
+<li><h3>Acende com a ignição e apaga com o motor ligado</h3><p>Normal. É o teste da própria lâmpada.</p></li>
+<li><h3>Acesa sem piscar</h3><p>Há um defeito confirmado. Leia o código e leve à oficina sem deixar para depois.</p></li>
+<li><h3>Piscando</h3><p>Falha de combustão forte: combustível sem queimar chega ao catalisador. Pare assim que for seguro.</p></li>
+<li><h3>Acendeu e apagou sozinha</h3><p>O defeito não se repetiu por algum tempo, mas o código pode continuar guardado. Vale ler.</p></li>
+</ul>
+
+<h2>Como ler o código pelo iPhone</h2>
+<ol class="passos">
+<li><h3>Encaixe o adaptador</h3><p>Um ELM327 com Bluetooth LE, na tomada OBD2. Se ainda não tem, veja <a href="{{guia:adaptador}}">qual adaptador funciona no iPhone</a>.</p></li>
+<li><h3>Ligue a ignição, com o carro parado</h3><p>Para ler, o motor pode estar desligado ou ligado.</p></li>
+<li><h3>Conecte pelo OBDash</h3><p>Em Ajustes, toque na primeira linha e em “Procurar adaptador OBD2”.</p></li>
+<li><h3>Abra a aba Falhas</h3><p>Se a leitura não começar sozinha, toque em “Ler agora”. Leva alguns segundos.</p></li>
+<li><h3>Toque no código</h3><p>O app mostra o que ele quer dizer, a situação e os dados do momento em que a falha apareceu, como rotação e temperatura.</p></li>
+</ol>
+[[tela 05-falhas | Tela Falhas do OBDash com os códigos P0299 confirmado, P0171 pendente, P1336 confirmado e U0415 confirmado. | Quatro códigos no simulador de falhas do app. Dá para abrir essa mesma tela sem estar no carro.]]
+
+<h2>Como entender o código, letra por letra</h2>
+<p>Pegue o P0299 da tela, “pressão do turbo abaixo do esperado”:</p>
+<dl class="partes">
+<div><dt>P</dt><dd>O sistema. P é motor e câmbio, C é chassi, B é carroceria e U é a comunicação entre as centrais.</dd></div>
+<div><dt>0</dt><dd>Código padrão, igual em todas as marcas. Com 1, como no P1336, é da fabricante, e o significado muda de uma marca para outra.</dd></div>
+<div><dt>299</dt><dd>O defeito em si. Aqui, turbo entregando menos pressão do que a central pediu.</dd></div>
+</dl>
+<p>Olhe também a situação. <strong>Confirmada</strong>: a central acendeu ou pode acender a luz. <strong>Pendente</strong>: apareceu há pouco e ainda não se confirmou. <strong>Permanente</strong>: só a própria central apaga, depois de refazer o teste e ele passar.</p>
+[[tela 05-falha-detalhe | Detalhe do código P0299 no OBDash, com as causas comuns, a central que informou e os dados do momento da falha. | O detalhe do P0299, com causas comuns e os dados do momento.]]
+
+<h2>O código aponta o sintoma, não a peça</h2>
+<p>O P0171 diz que a mistura está pobre. A causa pode ser uma entrada de ar falsa, pressão de combustível baixa ou um sensor sujo. Trocar a primeira peça que aparece na busca, sem medir, é gastar no escuro. Leve o código e os dados do momento ao mecânico: em Falhas, o botão “Enviar ao mecânico” monta o texto pronto.</p>
+
+<h2>Posso apagar a luz pelo app?</h2>
+<p>Com o motor desligado, dá para apagar os códigos de emissões. Antes, saiba o que acontece:</p>
+<ul>
+<li><strong>Apagar não conserta.</strong> Se o defeito continuar, o código volta.</li>
+<li><strong>A central perde os dados do momento</strong>, que ajudam a achar a causa. O OBDash guarda uma cópia em Falhas › Cópias.</li>
+<li><strong>Os testes de emissões recomeçam do zero.</strong> Uma inspeção logo depois pode reprovar.</li>
+<li><strong>Códigos de airbag não são apagados</strong> pelo app, por segurança.</li>
+</ul>
+<p>Se o carro vai para a oficina, o melhor é não apagar.</p>
+[[tela 12-apagar | Tela Apagar código do OBDash, avisando que uma cópia fica salva, que o código pode voltar e que os testes de emissões recomeçam. | O app explica o que se perde antes de pedir a confirmação.]]
+
+<h2>Luz acesa e nenhum código</h2>
+<p>Acontece. O OBD2 padrão cobre o que afeta as emissões, e parte dos defeitos fica só nos códigos da fabricante ou em outras centrais. O OBDash tenta ler também os códigos da fabricante. Se a luz continua acesa e nada aparece, só um scanner da marca, na oficina, mostra a causa.</p>

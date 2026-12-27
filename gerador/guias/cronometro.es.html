@@ -1,0 +1,51 @@
+url: es/guias/medir-0-a-100-iphone/
+cor: ab
+tela: 04-puxada
+titulo: Cómo medir el 0 a 100 con el iPhone: GPS, OBD2 y precisión
+descricao: Mide el 0 a 100 km/h con el iPhone con la velocidad del auto (OBD2) o el GPS. Qué cambia el tiempo y cómo comparar. Solo en un lugar cerrado y autorizado.
+curto: Cómo medir el 0 a 100 con el iPhone
+resumo: GPS u OBD2, el paso a paso, cómo leer el resultado y qué cambia el tiempo.
+h1: Cómo medir el 0 a 100 <b>con el iPhone</b>
+---
+<p class="perigo"><strong>Solo en un lugar cerrado, seguro y autorizado. Nunca en la vía pública.</strong> Un evento de pista abierto a autos de calle es el lugar correcto.</p>
+<p class="resposta"><strong>Respuesta corta.</strong> Hay dos maneras: con el GPS del iPhone, sin accesorios, o con la velocidad que informa el propio auto, mediante un adaptador OBD2. OBDash usa la segunda. El cronómetro empieza solo cuando el auto se mueve, se detiene en 100 km/h y muestra el tiempo con un margen de ±0,1 s, el gráfico de boost y RPM y tu mejor marca.</p>
+
+<h2>GPS u OBD2: qué mide cada uno</h2>
+<ul class="cartoes">
+<li><h3>GPS del iPhone</h3><p>Mide la velocidad respecto al suelo y no necesita accesorios. Pero la posición suele llegar cerca de una vez por segundo y con retraso, y empeora entre edificios y bajo techo.</p></li>
+<li><h3>OBD2 del auto</h3><p>Mide por el giro de las ruedas y llega varias veces por segundo, junto con las RPM y el boost. Pero una llanta de otra medida, gastada o con poca presión cambia el número.</p></li>
+<li><h3>Filmar el velocímetro</h3><p>Es lo menos confiable: la aguja suele marcar un poco más que la velocidad real, y el tiempo parece mejor de lo que es.</p></li>
+</ul>
+<p>OBDash cronometra con el OBD2 y usa el GPS para comprobar. Con la localización activada, compara las dos velocidades cuando mantienes un ritmo constante por encima de 40 km/h. Después de cinco tramos así, empieza a corregir la velocidad del auto.</p>
+
+<h2>Paso a paso</h2>
+<ol class="passos">
+<li><h3>Prepara todo con el auto detenido</h3><p>Pon el iPhone en un soporte y conecta el adaptador. Si no tienes uno, mira <a href="{{guia:adaptador}}">cuál funciona en el iPhone</a>.</p></li>
+<li><h3>Abre la pestaña Sprint y elige 0–100</h3><p>La pantalla muestra si el adaptador está conectado y la precisión del GPS.</p></li>
+<li><h3>Toca «Preparar sprint»</h3><p>Detén el auto por completo. La app avisa que está esperando la salida.</p></li>
+<li><h3>Acelera</h3><p>El cronómetro empieza solo cuando el auto se mueve y se detiene en 100 km/h. No tienes que tocar nada: mira la pista.</p></li>
+<li><h3>Mira el resultado cuando te hayas detenido</h3><p>La medición queda guardada en el historial.</p></li>
+</ol>
+[[tela 11-preparar | Pestaña Sprint de OBDash con las opciones 0–100, 0–60, 0–200, 60–100, 80–120, 1/8 y 1/4 de milla y el aviso de usarla solo en un lugar cerrado y autorizado. | La pestaña Sprint antes de la salida.]]
+
+<h2>Cómo leer el resultado</h2>
+<p>En el ejemplo, el auto hizo 9,20 s, en 154 m, con 1,27 bar de boost máximo. La línea pequeña debajo del gráfico dice cuánto puedes confiar en el número:</p>
+<ul>
+<li><strong>Margen de ±0,1 s.</strong> Una diferencia menor entre dos sprints no significa nada. Repetimos la misma salida grabada cinco veces en el simulador de la app, y los tiempos quedaron entre 9,15 y 9,20 s.</li>
+<li><strong>Con o sin corrección por el GPS.</strong> Muestra si se corrigió la velocidad del auto.</li>
+<li><strong>Segundos avanzando despacio.</strong> Si el auto rueda lento antes de que aceleres, ese tiempo no cuenta. En el ejemplo fueron 0,5 s.</li>
+</ul>
+<p>En el gráfico, las caídas de boost son los cambios de marcha. Ahí se gana o se pierde mucho tiempo.</p>
+[[tela 04-puxada | Resultado de 0 a 100 en OBDash: 9,20 segundos, 100 km/h de velocidad final, 154 metros y 1,27 bar de boost máximo, con el gráfico de boost y RPM. | Un 0–100 medido en el simulador de la app.]]
+
+<h2>Qué cambia el tiempo de un sprint a otro</h2>
+<ul>
+<li><strong>Un error de 2% en la velocidad</strong> cambia el 0–100 en cerca de 0,3 s. Basta con una llanta de otra medida.</li>
+<li><strong>La salida.</strong> Patinar o salir despacio pesa más que cualquier otra cosa.</li>
+<li><strong>El piso.</strong> Una bajada leve ya mejora el tiempo. Mide en los dos sentidos y usa el promedio.</li>
+<li><strong>Peso y combustible.</strong> Compara con el mismo número de personas y un nivel de tanque parecido.</li>
+<li><strong>Aire caliente.</strong> En un auto turbo, varios sprints seguidos calientan el aire de admisión. Deja que se enfríe.</li>
+</ul>
+
+<h2>Para comparar, usa la recuperación</h2>
+<p>El 0–100 depende mucho de la salida. Para saber si un cambio en el auto hizo efecto, las recuperaciones de 60–100 y 80–120 km/h dicen más, porque el auto ya está en movimiento. OBDash mide las dos, además de 0–60, 0–200 km/h, 1/8 y 1/4 de milla. El aviso es el mismo: solo en un lugar cerrado, seguro y autorizado, nunca en la vía pública.</p>
