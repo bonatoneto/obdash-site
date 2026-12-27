@@ -294,6 +294,8 @@ def monta(pagina, i, datas):
         'og_titulo': attr(og_t), 'og_descricao': attr(og_d), 'og_imagem': cartao, 'og_alt': attr(og_t),
         'css': css('comum', 'texto') if pagina in ('suporte', 'politica') else com_fontes(css('comum', 'guia' if eh_guia else 'inicial')),
         'fontes': '' if pagina in ('suporte', 'politica') else '<link rel="preload" href="/fontes/Barlow-Bold.woff2" as="font" type="font/woff2" crossorigin>\n',
+        # começa a abrir as fontes antes de o texto existir, para a primeira imagem da página já sair com elas
+        'cedo': '' if pagina in ('suporte', 'politica') else '<script>document.fonts.forEach(f=>/R$/.test(f.family)||f.load())</script>\n',
         'dados': dados_estruturados(pagina, i, datas),
         'classe': 'guia' if eh_guia else pagina, 'cor': G[i][pagina]['cor'] if eh_guia else 'az', 'pular': t['pular'], 'inicio': caminho('inicial', i), 'logo': attr(t['logo']), 'menu': attr(t['menu']),
         'links': ''.join(f'<a href="{base}#{t["ids"][k]}">{t["menu_" + k]}</a>' for k in ['funcoes', 'adaptador', 'guias', 'duvidas']),
