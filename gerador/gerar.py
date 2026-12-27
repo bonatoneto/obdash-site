@@ -147,7 +147,16 @@ def painel(i):
         'rpm': n(4670), 'vel': n(72), 'vboost': n(1.18, 2), 'var': n(35), 'v93': n(93), 'v14': n(14, 1), 'vrail': n(201), 'vcat': n(526), 'vpedal': n(100), 'vg': n(.38, 2)})
 
 
-def inicial(i):
+def ficha(i):
+    """Linhas da ficha do app. A de onde baixar tem dois textos: com o app na loja do idioma e sem."""
+    return [(x[0], x[1] if len(x) < 3 or LOJA[i]['na_loja'] else x[2]) for x in T[i]['ficha']['itens']]
+
+
+def duvidas(i):
+    return [x[:2] for x in T[i]['duvidas']['itens'] if len(x) < 3 or not LOJA[i]['na_loja']]
+
+
+def inicial(i, datas):
     t = T[i]
     a = t['adaptador']
     # texto antes da tela, para o leitor de tela; o CSS alterna os lados
@@ -162,8 +171,7 @@ def inicial(i):
     cor = {'ble': 'vd', 'classico': 'vs', 'wifi': 'vs', 'nao': 'am'}
     opcoes = ''.join(f'<label><input type="radio" name="tipo" id="t-{k}" value="{k}"{" checked" if k == "ble" else ""}>{v}</label>' for k, v in a['opcoes'].items())
     respostas = ''.join(f'<div class="r-{k}" style="--r:var(--{cor[k]})"><strong>{v[0]}</strong><p>{v[1]}</p></div>' for k, v in a['respostas'].items())
-    itens = [x for x in t['duvidas']['itens'] if len(x) < 3 or not LOJA[i]['na_loja']]
-    perguntas = [f'<details{" open" if n == 0 else ""}><summary>{x[0]}</summary><p>{x[1]}</p></details>' for n, x in enumerate(itens)]
+    perguntas = [f'<details{" open" if n == 0 else ""}><summary>{x[0]}</summary><p>{x[1]}</p></details>' for n, x in enumerate(duvidas(i))]
     meio = (len(perguntas) + 1) // 2
     return preenche(ler('modelos', 'inicial.html'), {
         'oque': t['oque'], 'h1a': t['h1'][0], 'h1b': t['h1'][1], 'abertura': t['abertura'], 'baixar': baixar(i), 'link_adaptador': t['link_adaptador'],
@@ -176,6 +184,9 @@ def inicial(i):
         'ad_guia': f'<a class="ver" href="{caminho("adaptador", i)}">{a["guia"]}</a>',
         'pr_h': titulo2(t['privacidade']['h']), 'pr_p': t['privacidade']['p'], 'pr_link': f'<a href="{caminho("politica", i)}">{t["privacidade"]["link"]}</a>',
         'gu_h': t['guias']['h'], 'gu_p': t['guias']['p'], 'gu_cartoes': cartoes(i, GUIAS, 'h3'),
+        'fi_h': t['ficha']['h'], 'fi_p': t['ficha']['p'], 'fi_legenda': t['ficha']['legenda'],
+        'fi_linhas': ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a, b in ficha(i)),
+        'fi_data': f'{t["guia"]["atualizado"]} <time datetime="{datas["mudou"]}">{data_extensa(i, datas["mudou"])}</time>',
         'du_h': t['duvidas']['h'], 'du_a': ''.join(perguntas[:meio]), 'du_b': ''.join(perguntas[meio:]),
         'fim': titulo2(t['fim'])})
 
@@ -215,11 +226,14 @@ def dados_estruturados(pagina, i, datas):
         grafo = [organizacao, {'@type': 'WebSite', '@id': SITE + '/#site', 'name': 'OBDash', 'url': SITE + '/', 'inLanguage': [LANG[x] for x in IDIOMAS],
                                'publisher': {'@id': organizacao['@id']}}]
         if LOJA[i]['na_loja']:
-            grafo.append({'@type': 'MobileApplication', '@id': url + '#app', 'name': 'OBDash', 'url': url, 'description': T[i]['descricao'], 'inLanguage': LANG[i],
-                          'operatingSystem': 'iOS 17.0', 'applicationCategory': 'UtilitiesApplication', 'installUrl': LOJA[i]['endereco'],
+            grafo.append({'@type': 'MobileApplication', '@id': url + '#app', 'name': 'OBDash', 'url': url, 'description': T[i]['descricao'], 'inLanguage': [LANG[x] for x in IDIOMAS],
+                          'operatingSystem': 'iOS 17.0', 'countriesSupported': 'BR', 'sameAs': LOJA[i]['endereco'],
+                          'featureList': [f'{a}: {b}' for a, b in ficha(i)[3:9]], 'applicationCategory': 'UtilitiesApplication', 'installUrl': LOJA[i]['endereco'],
                           'image': SITE + '/img/icone-512.png', 'publisher': {'@id': organizacao['@id']},
                           'screenshot': [f'{SITE}/img/telas/{i}/{next((RAIZ / "img/telas" / i).glob(x["tela"] + "-*.webp")).name}' for x in T[i]['secoes']],
                           'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': LOJA[i]['moeda']}})
+        grafo.append({'@type': 'FAQPage', '@id': url + '#duvidas', 'url': url, 'inLanguage': LANG[i],
+                      'mainEntity': [{'@type': 'Question', 'name': a, 'acceptedAnswer': {'@type': 'Answer', 'text': b}} for a, b in duvidas(i)]})
     elif pagina in GUIAS:
         g = G[i][pagina]
         limpo = html.unescape(re.sub(r'<[^>]+>|&shy;', '', g['h1']))
@@ -278,7 +292,7 @@ def monta(pagina, i, datas):
     if eh_guia:
         corpo, tipo = guia(pagina, i, datas), 'article'
     else:
-        corpo = inicial(i) if pagina == 'inicial' else ler('conteudo', f'{pagina}.{i}.html')
+        corpo = inicial(i, datas) if pagina == 'inicial' else ler('conteudo', f'{pagina}.{i}.html')
         tipo = 'website'
     if i == 'fr' and pagina not in ('suporte', 'politica'):
         corpo = frances(corpo)
@@ -329,6 +343,21 @@ def datar(pagina, i, datas):
     return d
 
 
+def llms():
+    """Resumo em Markdown para assistentes de IA que procuram o /llms.txt. O Google ignora esse arquivo; tudo aqui também está nas páginas."""
+    linhas = ['# OBDash', '']
+    for i in ['en', 'pt']:
+        linhas += ['> ' + T[i]['ficha']['p'], ''] if i == 'en' else ['## ' + T[i]['ficha']['h'], '', T[i]['ficha']['p'], '']
+        linhas += [f'- {a}: {b}' for a, b in ficha(i)] + ['']
+    for i in ['pt', 'en', 'es', 'fr', 'de']:
+        linhas += [f'## {NOME[i]}', '']
+        for pagina in ['inicial'] + GUIAS + ['suporte', 'politica']:
+            titulo, descricao, *_ = dados_da_pagina(pagina, i)
+            linhas.append(f'- [{titulo}]({SITE}{caminho(pagina, i)}): {descricao}')
+        linhas.append('')
+    return html.unescape(re.sub(r'<[^>]+>|&shy;', '', '\n'.join(linhas).replace('> ', '\0', 1))).replace('\0', '> ', 1)
+
+
 def confere_letras(nome, pagina):
     letras = set(ler('caracteres.txt'))
     fora = {c for c in re.sub(r'<(style|script)\b.*?</\1>', '', pagina, flags=re.S) if c not in letras} - {'\xad'}
@@ -362,13 +391,14 @@ def main():
             mapa.append(f'<url><loc>{SITE}{c}</loc><lastmod>{datas[c]["mudou"]}</lastmod>{outras}</url>')
     (a.em / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(mapa) + '\n</urlset>\n', encoding='utf-8')
     (a.em / 'robots.txt').write_text(f'User-agent: *\nDisallow: /gerador/\n\nSitemap: {SITE}/sitemap.xml\n', encoding='utf-8')
+    (a.em / 'llms.txt').write_text(llms(), encoding='utf-8')
     (a.em / '404.html').write_text(preenche(ler('modelos', '404.html'), {'css': css('comum', '404')}), encoding='utf-8')
     if a.em.resolve() == RAIZ:
         arq.write_text(json.dumps(datas, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
     else:
         for d in ['img', 'fontes']:
             shutil.copytree(RAIZ / d, a.em / d, dirs_exist_ok=True)
-    print(f'{paginas} páginas, sitemap.xml, robots.txt e 404.html em {a.em}')
+    print(f'{paginas} páginas, sitemap.xml, robots.txt, llms.txt e 404.html em {a.em}')
 
 
 if __name__ == '__main__':

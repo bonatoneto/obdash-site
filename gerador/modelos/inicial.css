@@ -91,6 +91,17 @@ fieldset label:has(:checked){border-color:#0a6fc2;background:#eaf4fd;color:#0406
 .priv h2 b{color:#ffd60a}
 .priv div{display:grid;gap:16px}.priv a{color:#fff}
 
+/* ficha do app */
+.ficha{border-top:1px solid #27303b}
+.ficha .w{padding-block:clamp(56px,7vw,100px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:34px 70px;align-items:start}
+.ficha .w>div{display:grid;gap:20px}
+.ficha .data{font-size:16px}.ficha .data::first-letter{text-transform:uppercase}
+.ficha table{border-collapse:collapse;width:100%}
+.ficha th,.ficha td{text-align:left;vertical-align:top;border-top:1px solid #27303b;padding:13px 0}
+.ficha th{color:#fff;font-weight:700;width:33%;padding-right:20px}
+@media(max-width:860px){.ficha .w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.ficha tr{display:block;border-top:1px solid #27303b;padding:12px 0}.ficha th,.ficha td{display:block;width:auto;border:0;padding:0}}
+
 .faq{border-top:1px solid #27303b}
 .faq h2{margin-bottom:30px}
 .faq .l{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:0 60px}

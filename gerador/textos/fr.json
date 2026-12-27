@@ -51,6 +51,21 @@
  },
  "privacidade": {"h": ["Ce que l’app lit", "reste sur votre iPhone"], "p": "Trajets, logs, défauts et localisation restent sur l’appareil et n’en sortent que lorsque vous les exportez. Pas de compte, pas de publicité, pas de pistage. Cette page n’utilise pas non plus de cookies.", "link": "Lire la politique de confidentialité"},
  "guias": {"h": "Guides", "p": "Des réponses courtes à ce qui bloque le plus souvent quand on veut lire sa voiture avec un iPhone."},
+ "ficha": {"h": "OBDash en bref", "legenda": "Fiche de l’app",
+  "p": "OBDash est une application de diagnostic auto OBD2 pour iPhone. Elle se connecte à la voiture avec un adaptateur Bluetooth LE, affiche les données du moteur en direct, explique les codes défaut et enregistre les trajets sur la carte. Le site officiel est obdash.com.br.",
+  "itens": [
+   ["Fonctionne sur", "iPhone avec iOS 17 ou une version plus récente. Il n’y a pas de version Android aujourd’hui."],
+   ["Où la télécharger", "App Store.", "Pour l’instant, uniquement sur l’App Store du Brésil."],
+   ["Prix", "Gratuite aujourd’hui, sans publicité et sans compte. L’adaptateur s’achète à part."],
+   ["Adaptateur", "De type ELM327 avec Bluetooth LE, aussi appelé BLE ou Bluetooth 4.0. Le Bluetooth classique et le Wi-Fi ne fonctionnent pas."],
+   ["Voiture", "Elle doit avoir une prise OBD2. Chaque modèle indique des données différentes, et aucun ne les indique toutes."],
+   ["Tableau en direct", "42 widgets, comme le boost, le régime, le rapport, les températures et la force G."],
+   ["Codes défaut", "Lit les codes confirmés, en attente et permanents, avec une explication. Efface ceux d’émissions seulement quand vous le demandez et le confirmez."],
+   ["0–100 et reprises", "Chronométrés en km/h, avec une marge d’erreur. Uniquement dans un lieu fermé, sûr et autorisé. Jamais sur la voie publique."],
+   ["Trajets et logs", "Parcours sur la carte, consommation estimée et graphique des données. Exporte en CSV, GPX et KML."],
+   ["Langues de l’app", "Portugais, anglais, espagnol, français et allemand."],
+   ["Vos données", "Elles restent sur l’iPhone et n’en sortent que lorsque vous les exportez."]
+  ]},
  "duvidas": {"h": "Questions", "itens": [
   ["Que faut-il pour faire un diagnostic auto avec un iPhone ?", "L’app et un adaptateur OBD2 de type ELM327 avec Bluetooth LE, branché sur la prise de diagnostic de la voiture. Ni ordinateur, ni compte."],
   ["Où OBDash est-il disponible ?", "Pour l’instant, uniquement sur l’App Store du Brésil. Dans les autres pays, il n’est pas encore possible de le télécharger.", "fora"],

@@ -51,6 +51,21 @@
  },
  "privacidade": {"h": ["O que o app lê", "fica no seu iPhone"], "p": "Viagens, logs, falhas e localização ficam no aparelho e só saem quando você exporta. Não há conta, anúncio nem rastreamento. Esta página também não usa cookies.", "link": "Ler a política de privacidade"},
  "guias": {"h": "Guias", "p": "Respostas curtas para o que mais trava na hora de ler o carro pelo iPhone."},
+ "ficha": {"h": "OBDash em resumo", "legenda": "Ficha do app",
+  "p": "O OBDash é um app de scanner automotivo OBD2 para iPhone. Ele se conecta ao carro por um adaptador Bluetooth LE, mostra os dados do motor ao vivo, explica os códigos de falha e grava as viagens no mapa. O site oficial é obdash.com.br.",
+  "itens": [
+   ["Funciona em", "iPhone com iOS 17 ou mais novo. Hoje não há versão para Android."],
+   ["Onde baixar", "App Store do Brasil.", "App Store do Brasil."],
+   ["Preço", "Hoje é grátis, sem anúncios e sem conta. O adaptador é comprado à parte."],
+   ["Adaptador", "Tipo ELM327 com Bluetooth LE, também chamado de BLE ou Bluetooth 4.0. Bluetooth clássico e Wi-Fi não funcionam."],
+   ["Carro", "Precisa ter a tomada OBD2. Cada modelo informa dados diferentes, e nenhum informa todos."],
+   ["Painel ao vivo", "42 componentes, como boost, RPM, marcha, temperaturas e força G."],
+   ["Códigos de falha", "Lê os confirmados, os pendentes e os permanentes, com explicação. Apaga os de emissões só quando você pede e confirma."],
+   ["0–100 e retomadas", "Cronometrados em km/h, com margem de erro. Só em local fechado, seguro e autorizado. Nunca em via pública."],
+   ["Viagens e logs", "Trajeto no mapa, consumo estimado e gráfico dos dados. Exporta em CSV, GPX e KML."],
+   ["Idiomas do app", "Português, inglês, espanhol, francês e alemão."],
+   ["Seus dados", "Ficam no iPhone e só saem quando você exporta."]
+  ]},
  "duvidas": {"h": "Dúvidas", "itens": [
   ["O que preciso para usar o iPhone como scanner automotivo?", "Do app e de um adaptador OBD2 do tipo ELM327 com Bluetooth LE, encaixado na tomada de diagnóstico do carro. Não precisa de computador nem de conta."],
   ["Funciona no meu carro?", "O carro precisa ter a tomada OBD2. Cada modelo informa dados diferentes, e nenhum informa todos: alguns componentes podem ficar vazios. O app mostra o que o seu carro responde."],

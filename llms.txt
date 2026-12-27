@@ -1,0 +1,76 @@
+# OBDash
+
+> OBDash is an OBD2 car scanner app for iPhone. It connects to the car through a Bluetooth LE adapter, shows live engine data, explains fault codes and records trips on the map. The official website is obdash.com.br.
+
+- Works on: iPhone with iOS 17 or later. There is no Android version today.
+- Where to get it: For now, only on the App Store in Brazil.
+- Price: Currently free, with no ads and no account. The adapter is bought separately.
+- Adapter: ELM327 type with Bluetooth LE, also called BLE or Bluetooth 4.0. Classic Bluetooth and Wi-Fi adapters don’t work.
+- Car: It needs an OBD2 port. Each model reports different data, and none reports everything.
+- Live dashboard: 42 widgets, such as boost, RPM, gear, temperatures and G-force.
+- Fault codes: Reads confirmed, pending and permanent codes and explains them. Clears emissions codes only when you ask for it and confirm.
+- 0–100 and rolling runs: Timed in km/h, with a margin of error. Only in a closed, safe and authorized area. Never on public roads.
+- Trips and logs: Route on the map, estimated fuel economy and data charts. Exports to CSV, GPX and KML.
+- App languages: Portuguese, English, Spanish, French and German.
+- Your data: It stays on the iPhone and only leaves when you export it.
+
+## OBDash em resumo
+
+O OBDash é um app de scanner automotivo OBD2 para iPhone. Ele se conecta ao carro por um adaptador Bluetooth LE, mostra os dados do motor ao vivo, explica os códigos de falha e grava as viagens no mapa. O site oficial é obdash.com.br.
+
+- Funciona em: iPhone com iOS 17 ou mais novo. Hoje não há versão para Android.
+- Onde baixar: App Store do Brasil.
+- Preço: Hoje é grátis, sem anúncios e sem conta. O adaptador é comprado à parte.
+- Adaptador: Tipo ELM327 com Bluetooth LE, também chamado de BLE ou Bluetooth 4.0. Bluetooth clássico e Wi-Fi não funcionam.
+- Carro: Precisa ter a tomada OBD2. Cada modelo informa dados diferentes, e nenhum informa todos.
+- Painel ao vivo: 42 componentes, como boost, RPM, marcha, temperaturas e força G.
+- Códigos de falha: Lê os confirmados, os pendentes e os permanentes, com explicação. Apaga os de emissões só quando você pede e confirma.
+- 0–100 e retomadas: Cronometrados em km/h, com margem de erro. Só em local fechado, seguro e autorizado. Nunca em via pública.
+- Viagens e logs: Trajeto no mapa, consumo estimado e gráfico dos dados. Exporta em CSV, GPX e KML.
+- Idiomas do app: Português, inglês, espanhol, francês e alemão.
+- Seus dados: Ficam no iPhone e só saem quando você exporta.
+
+## Português
+
+- [Scanner automotivo para iPhone: app OBD2 | OBDash](https://obdash.com.br/): App de scanner automotivo OBD2 para iPhone: painel ao vivo, códigos de falha em português, 0–100 cronometrado e viagens no mapa. Grátis e sem conta.
+- [Adaptador OBD2 para iPhone: qual funciona e como conectar](https://obdash.com.br/guias/adaptador-obd2-iphone/): No iPhone, escolha um ELM327 com Bluetooth LE (BLE ou 4.0). Veja como reconhecer no anúncio e em que etapa olhar quando o adaptador OBD2 não conecta.
+- [Luz da injeção acesa: o que fazer e como ler o código](https://obdash.com.br/guias/luz-da-injecao-acesa/): Luz da injeção acesa sem piscar: siga com calma e leia o código. Piscando: alivie o pé e pare assim que for seguro. Veja como ler e entender o código.
+- [Como medir 0 a 100 com o iPhone: GPS, OBD2 e precisão](https://obdash.com.br/guias/medir-0-a-100-iphone/): Meça o 0 a 100 km/h com o iPhone pela velocidade do carro (OBD2) ou pelo GPS. Veja o que muda o tempo e como comparar. Só em local fechado e autorizado.
+- [Suporte do OBDash: conexão, viagens e dados do carro](https://obdash.com.br/suporte.html): Ajuda do OBDash, o scanner OBD2 para iPhone: adaptador que não aparece, componentes vazios, viagem sem mapa, consumo e contato por e-mail.
+- [Política de privacidade do app OBDash para iPhone](https://obdash.com.br/politica-de-privacidade.html): O que o app OBDash lê do carro e do iPhone, onde isso fica guardado e como apagar. O app não coleta dados, não tem conta e não tem anúncios.
+
+## English
+
+- [OBD2 App for iPhone: Car Scanner, Live Data | OBDash](https://obdash.com.br/en/): OBDash is an OBD2 car scanner app for iPhone: a live dashboard you build, fault codes in plain English, timed 0–100 km/h and trips on the map. No account.
+- [OBD2 Adapter for iPhone: Which ELM327 Works, and Fixes](https://obdash.com.br/en/guides/obd2-adapter-iphone/): For iPhone, pick an ELM327 adapter with Bluetooth LE (BLE or 4.0). How to spot one in a listing, and how to find what’s wrong when it isn’t working.
+- [Check Engine Light On: Read the Code With Your iPhone](https://obdash.com.br/en/guides/check-engine-light-iphone/): Steady check engine light: drive gently and read the code. Flashing: ease off and stop as soon as it’s safe. How to read and understand it with an iPhone.
+- [How to Measure 0–100 km/h With an iPhone | OBDash](https://obdash.com.br/en/guides/measure-0-100-kmh-iphone/): Time 0–100 km/h with an iPhone using the car’s own speed (OBD2) or GPS. What changes the result, and how to compare runs. Closed, authorized areas only.
+- [OBDash Support: connection, trips and car data](https://obdash.com.br/suporte-en.html): Help for OBDash, the OBD2 scanner app for iPhone: adapter not showing up, empty widgets, trips without a map, fuel economy and how to contact us.
+- [OBDash Privacy Policy for the iPhone app](https://obdash.com.br/politica-de-privacidade-en.html): What the OBDash app reads from the car and the iPhone, where it’s stored and how to delete it. The app collects no data and has no account and no ads.
+
+## Español
+
+- [App OBD2 para iPhone: escáner automotriz | OBDash](https://obdash.com.br/es/): OBDash es una app de escáner automotriz OBD2 para iPhone: panel en vivo, códigos de falla en español, 0–100 cronometrado y viajes en el mapa. Sin cuenta.
+- [Adaptador OBD2 para iPhone: cuál funciona y cómo conectarlo](https://obdash.com.br/es/guias/adaptador-obd2-iphone/): Para el iPhone, elige un ELM327 con Bluetooth LE (BLE o 4.0). Cómo reconocerlo en el anuncio y qué revisar cuando el adaptador OBD2 no conecta.
+- [Luz de check engine encendida: qué hacer y leer el código](https://obdash.com.br/es/guias/luz-check-engine-encendida/): Luz de check engine fija: sigue con calma y lee el código. Si parpadea, suelta el acelerador y detente en cuanto sea seguro. Cómo leerlo con el iPhone.
+- [Cómo medir el 0 a 100 con el iPhone: GPS, OBD2 y precisión](https://obdash.com.br/es/guias/medir-0-a-100-iphone/): Mide el 0 a 100 km/h con el iPhone con la velocidad del auto (OBD2) o el GPS. Qué cambia el tiempo y cómo comparar. Solo en un lugar cerrado y autorizado.
+- [Soporte de OBDash: conexión, viajes y datos del auto](https://obdash.com.br/suporte-es.html): Ayuda de OBDash, el escáner OBD2 para iPhone: adaptador que no aparece, componentes vacíos, viajes sin mapa, consumo y contacto por correo.
+- [Política de privacidad de la app OBDash para iPhone](https://obdash.com.br/politica-de-privacidade-es.html): Qué lee la app OBDash del auto y del iPhone, dónde se guarda y cómo borrarlo. La app no recopila datos, no tiene cuenta y no tiene anuncios.
+
+## Français
+
+- [Application OBD2 iPhone : diagnostic voiture | OBDash](https://obdash.com.br/fr/): OBDash, l’application OBD2 pour iPhone : tableau de bord en direct, codes défaut expliqués en français, 0–100 chronométré et trajets sur la carte.
+- [Adaptateur OBD2 pour iPhone : lequel choisir et connecter](https://obdash.com.br/fr/guides/adaptateur-obd2-iphone/): Sur iPhone, choisissez un ELM327 avec Bluetooth LE (BLE ou 4.0). Comment le reconnaître dans l’annonce et que vérifier s’il ne se connecte pas.
+- [Voyant moteur allumé : que faire et comment lire le code](https://obdash.com.br/fr/guides/voyant-moteur-allume/): Voyant moteur orange fixe : roulez doucement et lisez le code. S’il clignote, levez le pied et arrêtez-vous dès que possible. Le lire avec un iPhone.
+- [Mesurer le 0 à 100 km/h avec un iPhone : GPS ou OBD2 ?](https://obdash.com.br/fr/guides/mesurer-0-a-100-iphone/): Chronométrez le 0 à 100 km/h avec un iPhone, par la vitesse de la voiture (OBD2) ou le GPS. Ce qui change le temps. Uniquement en lieu fermé et autorisé.
+- [Assistance OBDash : connexion, trajets et données](https://obdash.com.br/suporte-fr.html): Aide d’OBDash, l’application OBD2 pour iPhone : adaptateur introuvable, widgets vides, trajet sans carte, consommation et contact par e-mail.
+- [Politique de confidentialité de l’app OBDash pour iPhone](https://obdash.com.br/politica-de-privacidade-fr.html): Ce que l’app OBDash lit sur la voiture et l’iPhone, où c’est conservé et comment l’effacer. L’app ne collecte pas de données : ni compte, ni publicité.
+
+## Deutsch
+
+- [OBD2-App für iPhone: Diagnose und Live-Daten | OBDash](https://obdash.com.br/de/): OBDash ist eine OBD2-App für das iPhone: Live-Dashboard, Fehlercodes auf Deutsch erklärt, 0–100 gestoppt und Fahrten auf der Karte. Ohne Konto.
+- [OBD2-Adapter für iPhone: Welcher ELM327 funktioniert?](https://obdash.com.br/de/ratgeber/obd2-adapter-iphone/): Nehmen Sie für das iPhone einen ELM327 mit Bluetooth LE (BLE oder 4.0). Woran Sie ihn erkennen und was hilft, wenn er sich nicht verbinden lässt.
+- [Motorkontrollleuchte leuchtet: Was tun? Code auslesen](https://obdash.com.br/de/ratgeber/motorkontrollleuchte-leuchtet/): Leuchtet die Motorkontrollleuchte dauerhaft gelb: ruhig weiterfahren und den Code auslesen. Blinkt sie: Gas weg und sicher anhalten. So geht es am iPhone.
+- [0–100 messen mit dem iPhone: GPS, OBD2 und Genauigkeit](https://obdash.com.br/de/ratgeber/0-100-messen-iphone/): 0–100 km/h mit dem iPhone messen, über das Tempo des Autos (OBD2) oder GPS. Was die Zeit verändert. Nur an einem abgesperrten und genehmigten Ort.
+- [OBDash-Support: Verbindung, Fahrten und Autodaten](https://obdash.com.br/suporte-de.html): Hilfe zu OBDash, der OBD2-App für das iPhone: Adapter wird nicht gefunden, leere Widgets, Fahrt ohne Karte, Verbrauch und Kontakt per E-Mail.
+- [Datenschutzerklärung der OBDash-App für das iPhone](https://obdash.com.br/politica-de-privacidade-de.html): Was die OBDash-App aus Auto und iPhone liest, wo es gespeichert wird und wie Sie es löschen. Die App erhebt keine Daten und hat kein Konto und keine Werbung.

@@ -51,6 +51,21 @@
  },
  "privacidade": {"h": ["What the app reads", "stays on your iPhone"], "p": "Trips, logs, faults and location stay on the device and only leave it when you export them. No account, no ads, no tracking. This page doesn’t use cookies either.", "link": "Read the privacy policy"},
  "guias": {"h": "Guides", "p": "Short answers to what most often gets in the way of reading your car with an iPhone."},
+ "ficha": {"h": "OBDash at a glance", "legenda": "App facts",
+  "p": "OBDash is an OBD2 car scanner app for iPhone. It connects to the car through a Bluetooth LE adapter, shows live engine data, explains fault codes and records trips on the map. The official website is obdash.com.br.",
+  "itens": [
+   ["Works on", "iPhone with iOS 17 or later. There is no Android version today."],
+   ["Where to get it", "App Store.", "For now, only on the App Store in Brazil."],
+   ["Price", "Currently free, with no ads and no account. The adapter is bought separately."],
+   ["Adapter", "ELM327 type with Bluetooth LE, also called BLE or Bluetooth 4.0. Classic Bluetooth and Wi-Fi adapters don’t work."],
+   ["Car", "It needs an OBD2 port. Each model reports different data, and none reports everything."],
+   ["Live dashboard", "42 widgets, such as boost, RPM, gear, temperatures and G-force."],
+   ["Fault codes", "Reads confirmed, pending and permanent codes and explains them. Clears emissions codes only when you ask for it and confirm."],
+   ["0–100 and rolling runs", "Timed in km/h, with a margin of error. Only in a closed, safe and authorized area. Never on public roads."],
+   ["Trips and logs", "Route on the map, estimated fuel economy and data charts. Exports to CSV, GPX and KML."],
+   ["App languages", "Portuguese, English, Spanish, French and German."],
+   ["Your data", "It stays on the iPhone and only leaves when you export it."]
+  ]},
  "duvidas": {"h": "FAQ", "itens": [
   ["What do I need to use my iPhone as a car scanner?", "The app and an ELM327-type OBD2 adapter with Bluetooth LE, plugged into the car’s diagnostic port. No computer and no account needed."],
   ["Where is OBDash available?", "Only on the App Store in Brazil for now. In other countries you can’t download it yet.", "fora"],

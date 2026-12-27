@@ -14,13 +14,13 @@ python3 gerador/gerar.py
 
 | O que mudar | Onde |
 |---|---|
-| Textos da inicial, menu, rodapé, títulos e descrições | `gerador/textos/<idioma>.json` |
+| Textos da inicial, ficha do app, menu, rodapé, títulos e descrições | `gerador/textos/<idioma>.json` |
 | Guias | `gerador/guias/<guia>.<idioma>.html` |
 | Suporte e política de privacidade | `gerador/conteudo/`. O texto vem do app: troque o conteúdo inteiro, sem editar aqui |
 | Países em que o app já pode ser baixado | `gerador/loja.json` |
 | Cores, formas e o painel animado | `gerador/modelos/` |
 
-O gerador também escreve `sitemap.xml`, `robots.txt` e `404.html`. A data de cada página, em `gerador/datas.json`, só muda quando o texto dela muda.
+O gerador também escreve `sitemap.xml`, `robots.txt`, `llms.txt` (resumo para assistentes de IA) e `404.html`. A data de cada página, em `gerador/datas.json`, só muda quando o texto dela muda.
 
 Para ver no computador antes de publicar:
 
@@ -37,6 +37,10 @@ Em `gerador/loja.json`, troque `na_loja` para `true` no idioma e rode o gerador.
 ```
 python3 gerador/gerar.py --em /tmp/teste --loja pt,en
 ```
+
+## Buscadores e assistentes de IA
+
+A ficha do app, em `ficha` nos textos, é o trecho que buscadores e assistentes mais usam para dizer o que é o OBDash. Quando preço, versão do iOS, países, idiomas ou funções mudarem, corrija a ficha e as dúvidas nos cinco idiomas: os dados estruturados e o `llms.txt` saem delas. Só entra o que o app faz hoje.
 
 ## Imagens, ícones e fontes
 

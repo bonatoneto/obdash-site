@@ -51,6 +51,21 @@
  },
  "privacidade": {"h": ["Lo que lee la app", "se queda en tu iPhone"], "p": "Los viajes, los registros, las fallas y la localización quedan en el dispositivo y solo salen cuando tú los exportas. Sin cuenta, sin anuncios y sin rastreo. Esta página tampoco usa cookies.", "link": "Leer la política de privacidad"},
  "guias": {"h": "Guías", "p": "Respuestas cortas a lo que más traba al leer el auto con el iPhone."},
+ "ficha": {"h": "OBDash en resumen", "legenda": "Ficha de la app",
+  "p": "OBDash es una app de escáner automotriz OBD2 para iPhone. Se conecta al auto con un adaptador Bluetooth LE, muestra los datos del motor en vivo, explica los códigos de falla y graba los viajes en el mapa. El sitio oficial es obdash.com.br.",
+  "itens": [
+   ["Funciona en", "iPhone con iOS 17 o posterior. Hoy no hay versión para Android."],
+   ["Dónde descargarla", "App Store.", "Por ahora, solo en la App Store de Brasil."],
+   ["Precio", "Hoy es gratis, sin anuncios y sin cuenta. El adaptador se compra aparte."],
+   ["Adaptador", "De tipo ELM327 con Bluetooth LE, también llamado BLE o Bluetooth 4.0. Los de Bluetooth clásico y Wi-Fi no funcionan."],
+   ["Auto", "Debe tener puerto OBD2. Cada modelo indica datos diferentes y ninguno los indica todos."],
+   ["Panel en vivo", "42 componentes, como boost, RPM, marcha, temperaturas y fuerza G."],
+   ["Códigos de falla", "Lee los confirmados, los pendientes y los permanentes, con explicación. Borra los de emisiones solo cuando tú lo pides y lo confirmas."],
+   ["0–100 y recuperaciones", "Cronometrados en km/h, con margen de error. Solo en un lugar cerrado, seguro y autorizado. Nunca en la vía pública."],
+   ["Viajes y registros", "Recorrido en el mapa, consumo estimado y gráfico de los datos. Exporta en CSV, GPX y KML."],
+   ["Idiomas de la app", "Portugués, inglés, español, francés y alemán."],
+   ["Tus datos", "Quedan en el iPhone y solo salen cuando tú los exportas."]
+  ]},
  "duvidas": {"h": "Preguntas", "itens": [
   ["¿Qué necesito para usar el iPhone como escáner automotriz?", "La app y un adaptador OBD2 de tipo ELM327 con Bluetooth LE, conectado al puerto de diagnóstico del auto. No hace falta computadora ni cuenta."],
   ["¿Dónde está disponible OBDash?", "Por ahora, solo en la App Store de Brasil. En los demás países todavía no se puede descargar.", "fora"],
