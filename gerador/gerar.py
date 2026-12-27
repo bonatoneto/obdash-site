@@ -6,7 +6,7 @@
 
 Não precisa instalar nada. O que cada arquivo guarda está no README.
 """
-import argparse, hashlib, html, json, re, shutil, struct, sys
+import argparse, base64, hashlib, html, json, re, shutil, struct, sys
 from datetime import date
 from pathlib import Path
 
@@ -243,6 +243,15 @@ def css(*nomes):
     return re.sub(r'\s*\n\s*', '', s)
 
 
+def com_fontes(estilo):
+    """As fontes do título e do texto (21 KB) vão dentro da página: tudo já nasce com a letra certa e nada pula de lugar.
+    O gzip desfaz o aumento do base64, então o peso na rede é quase o mesmo de baixar os dois arquivos."""
+    for nome in ['ChakraPetch-Bold', 'Barlow-Medium']:
+        f = base64.b64encode((RAIZ / f'fontes/{nome}.woff2').read_bytes()).decode()
+        estilo = estilo.replace(f'url(/fontes/{nome}.woff2)', f'url(data:font/woff2;base64,{f})')
+    return estilo
+
+
 def js(*nomes):
     return re.sub(r'\n\s*', '\n', re.sub(r'/\*.*?\*/', '', ''.join(ler('modelos', n + '.js') for n in nomes), flags=re.S)).strip()
 
@@ -283,7 +292,8 @@ def monta(pagina, i, datas):
         'itunes': f'<meta name="apple-itunes-app" content="app-id={APP}">\n' if LOJA[i]['na_loja'] else '',
         'og_tipo': tipo, 'og_locale': OG[i], 'og_outros': '\n'.join(f'<meta property="og:locale:alternate" content="{OG[x]}">' for x in IDIOMAS if x != i),
         'og_titulo': attr(og_t), 'og_descricao': attr(og_d), 'og_imagem': cartao, 'og_alt': attr(og_t),
-        'css': css('comum', {'inicial': 'inicial', 'suporte': 'texto', 'politica': 'texto'}.get(pagina, 'guia')),
+        'css': css('comum', 'texto') if pagina in ('suporte', 'politica') else com_fontes(css('comum', 'guia' if eh_guia else 'inicial')),
+        'fontes': '' if pagina in ('suporte', 'politica') else '<link rel="preload" href="/fontes/Barlow-Bold.woff2" as="font" type="font/woff2" crossorigin>\n',
         'dados': dados_estruturados(pagina, i, datas),
         'classe': 'guia' if eh_guia else pagina, 'cor': G[i][pagina]['cor'] if eh_guia else 'az', 'pular': t['pular'], 'inicio': caminho('inicial', i), 'logo': attr(t['logo']), 'menu': attr(t['menu']),
         'links': ''.join(f'<a href="{base}#{t["ids"][k]}">{t["menu_" + k]}</a>' for k in ['funcoes', 'adaptador', 'guias', 'duvidas']),

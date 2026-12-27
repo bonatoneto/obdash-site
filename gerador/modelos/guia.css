@@ -12,6 +12,7 @@ h1 b{font-size:.68em;line-height:1.1;margin-top:.3em}
 .resposta{background:#fff;color:#2b333d;border-radius:16px;padding:24px 28px;font-size:20px;max-width:62ch}
 .resposta strong{color:#04060a}
 .perigo{color:#fff;background:repeating-linear-gradient(-45deg,#ff9a1f 0 14px,#04060a 14px 24px) 0 0/100% 8px no-repeat,#1c1206;border:1px solid #ff9a1f;border-radius:4px;padding:24px 22px 16px;max-width:62ch}
+.perigo strong{display:block}
 .corpo{padding-block:clamp(20px,3vw,40px)}
 .b{padding-block:clamp(28px,3.6vw,48px);border-top:1px solid #27303b}
 .b:first-child{border-top:0}

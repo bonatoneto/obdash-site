@@ -3,9 +3,9 @@
 @font-face{font-family:Numero;src:url(/fontes/ChakraPetch-Bold.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Mono;src:url(/fontes/JetBrainsMono-SemiBold.woff2) format("woff2");font-display:swap}
 /* fontes do sistema com as medidas das nossas: quando a fonte chega, nada muda de lugar */
-@font-face{font-family:TextoR;src:local("Arial"),local("Roboto");font-weight:500;size-adjust:95.8%;ascent-override:104.4%;descent-override:20.9%;line-gap-override:0%}
-@font-face{font-family:TextoR;src:local("Arial Bold"),local("Roboto Bold"),local("Arial");font-weight:700;size-adjust:91.3%;ascent-override:109.6%;descent-override:21.9%;line-gap-override:0%}
-@font-face{font-family:NumeroR;src:local("Arial Bold"),local("Roboto Bold"),local("Arial");size-adjust:93.2%;ascent-override:106.2%;descent-override:33.3%;line-gap-override:0%}
+@font-face{font-family:TextoR;src:local("Arial"),local("Roboto");font-weight:500;size-adjust:97%;ascent-override:103%;descent-override:20.6%;line-gap-override:0%}
+@font-face{font-family:TextoR;src:local("Arial Bold"),local("Roboto Bold"),local("Arial");font-weight:700;size-adjust:90.5%;ascent-override:110.5%;descent-override:22.1%;line-gap-override:0%}
+@font-face{font-family:NumeroR;src:local("Arial Bold"),local("Roboto Bold"),local("Arial");size-adjust:95.5%;ascent-override:103.7%;descent-override:32.5%;line-gap-override:0%}
 :root{color-scheme:dark;--az:#2fa8ff;--vd:#30d158;--am:#ffd60a;--ab:#ff9a1f;--vm:#ff453a;--vs:#ff6a61;--ci:#4cc2ff;--fundo:#04060a;--cinza:#c3ccd6;
 --texto:Texto,TextoR,"Segoe UI",sans-serif;--numero:Numero,NumeroR,sans-serif;--mono:Mono,Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
