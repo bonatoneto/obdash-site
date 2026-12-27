@@ -2,7 +2,7 @@
 
 Site do OBDash, app de painel e scanner OBD2 para iPhone: [obdash.com.br](https://obdash.com.br).
 
-São 30 páginas em português, inglês, espanhol, francês e alemão: inicial, suporte, política de privacidade e três guias. O GitHub Pages publica o que está na `main`, e o endereço vem do arquivo `CNAME`.
+São 35 páginas em português, inglês, espanhol, francês e alemão: inicial, suporte, política de privacidade do iPhone e do Android e três guias. O GitHub Pages publica o que está na `main`, e o endereço vem do arquivo `CNAME`.
 
 ## Mudar alguma coisa
 
@@ -17,6 +17,7 @@ python3 gerador/gerar.py
 | Textos da inicial, ficha do app, menu, rodapé, títulos e descrições | `gerador/textos/<idioma>.json` |
 | Guias | `gerador/guias/<guia>.<idioma>.html` |
 | Suporte e política de privacidade | `gerador/conteudo/`. O texto vem do app: troque o conteúdo inteiro, sem editar aqui |
+| Política do app Android | `gerador/conteudo/politica-android.<idioma>.html`, escrito por `scripts/gerar-politica.py` do repositório do app Android. Fica fora do mapa do site até o app sair na loja (`SEM_DIVULGAR`, em `gerar.py`) |
 | Países em que o app já pode ser baixado | `gerador/loja.json` |
 | Cores, formas e o painel animado | `gerador/modelos/` |
 

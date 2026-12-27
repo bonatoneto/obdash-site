@@ -79,5 +79,6 @@
   "avisos": ["No uses el teléfono al conducir y respeta las leyes de tránsito. Las pantallas son del simulador de la app, y el viaje que se muestra es inventado.", "Apple, iPhone y App Store son marcas de Apple Inc. ELM327 es una marca de Elm Electronics."]},
  "guia": {"inicio": "Inicio", "trilha": "Estás en", "por": "Por OBDash", "atualizado": "actualizado el", "leia": "Sigue leyendo", "chamada": ["Lee tu auto", "con el iPhone"], "chamada_p": "OBDash muestra el panel en vivo, explica los códigos de falla en español y cronometra el 0–100. Necesita un adaptador OBD2 con Bluetooth LE.", "conheca": "Conoce OBDash"},
  "suporte": {"titulo": "Soporte de OBDash: conexión, viajes y datos del auto", "descricao": "Ayuda de OBDash, el escáner OBD2 para iPhone: adaptador que no aparece, componentes vacíos, viajes sin mapa, consumo y contacto por correo."},
- "politica": {"titulo": "Política de privacidad de la app OBDash para iPhone", "descricao": "Qué lee la app OBDash del auto y del iPhone, dónde se guarda y cómo borrarlo. La app no recopila datos, no tiene cuenta y no tiene anuncios."}
+ "politica": {"titulo": "Política de privacidad de la app OBDash para iPhone", "descricao": "Qué lee la app OBDash del auto y del iPhone, dónde se guarda y cómo borrarlo. La app no recopila datos, no tiene cuenta y no tiene anuncios."},
+ "politica-android": {"titulo": "Política de privacidad de la app OBDash para Android", "descricao": "Qué lee la app OBDash para Android del auto y del teléfono, y dónde queda guardado."}
 }

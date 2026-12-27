@@ -20,7 +20,10 @@ LANG = {'pt': 'pt-BR', 'en': 'en', 'es': 'es', 'fr': 'fr', 'de': 'de'}
 OG = {'pt': 'pt_BR', 'en': 'en_US', 'es': 'es_LA', 'fr': 'fr_FR', 'de': 'de_DE'}
 NOME = {'pt': 'Português', 'en': 'English', 'es': 'Español', 'fr': 'Français', 'de': 'Deutsch'}
 GUIAS = ['adaptador', 'luz', 'cronometro']
-PAGINAS = ['inicial', 'suporte', 'politica'] + GUIAS
+TEXTOS = ['suporte', 'politica', 'politica-android']  # o texto vem dos apps, com a aparência de texto.css
+PAGINAS = ['inicial'] + TEXTOS + GUIAS
+# No ar para a ficha da Google Play e para o app, mas fora do mapa do site e do llms.txt até o app Android sair na loja.
+SEM_DIVULGAR = ['politica-android']
 MESES = {
     'pt': 'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(),
     'en': 'January February March April May June July August September October November December'.split(),
@@ -49,7 +52,7 @@ def caminho(pagina, i):
         return '/' if i == 'pt' else f'/{i}/'
     if pagina in GUIAS:
         return '/' + G[i][pagina]['url']
-    return '/' + {'suporte': 'suporte', 'politica': 'politica-de-privacidade'}[pagina] + ('' if i == 'pt' else '-' + i) + '.html'
+    return '/' + {'politica': 'politica-de-privacidade', 'politica-android': 'politica-de-privacidade-android'}.get(pagina, pagina) + ('' if i == 'pt' else '-' + i) + '.html'
 
 
 def preenche(modelo, valores):
@@ -294,22 +297,22 @@ def monta(pagina, i, datas):
     else:
         corpo = inicial(i, datas) if pagina == 'inicial' else ler('conteudo', f'{pagina}.{i}.html')
         tipo = 'website'
-    if i == 'fr' and pagina not in ('suporte', 'politica'):
+    if i == 'fr' and pagina not in TEXTOS:
         corpo = frances(corpo)
-    if pagina not in ('suporte', 'politica'):
+    if pagina not in TEXTOS:
         corpo = juntos(corpo)
     base = '' if pagina == 'inicial' else caminho('inicial', i)
     idioma = lambda x: f'<li><a href="{caminho(pagina, x)}" lang="{LANG[x]}" hreflang="{LANG[x]}"{" aria-current=page" if x == i else ""}>{NOME[x]}</a></li>'.replace('=page', '="page"')
     r = t['rodape']
     valores = {
         'lang': LANG[i], 'titulo': html.escape(titulo, quote=False), 'descricao': attr(descricao), 'url': url, 'outras': '\n'.join(outras),
-        'itunes': f'<meta name="apple-itunes-app" content="app-id={APP}">\n' if LOJA[i]['na_loja'] else '',
+        'itunes': f'<meta name="apple-itunes-app" content="app-id={APP}">\n' if LOJA[i]['na_loja'] and pagina != 'politica-android' else '',
         'og_tipo': tipo, 'og_locale': OG[i], 'og_outros': '\n'.join(f'<meta property="og:locale:alternate" content="{OG[x]}">' for x in IDIOMAS if x != i),
         'og_titulo': attr(og_t), 'og_descricao': attr(og_d), 'og_imagem': cartao, 'og_alt': attr(og_t),
-        'css': css('comum', 'texto') if pagina in ('suporte', 'politica') else com_fontes(css('comum', 'guia' if eh_guia else 'inicial')),
-        'fontes': '' if pagina in ('suporte', 'politica') else '<link rel="preload" href="/fontes/Barlow-Bold.woff2" as="font" type="font/woff2" crossorigin>\n',
+        'css': css('comum', 'texto') if pagina in TEXTOS else com_fontes(css('comum', 'guia' if eh_guia else 'inicial')),
+        'fontes': '' if pagina in TEXTOS else '<link rel="preload" href="/fontes/Barlow-Bold.woff2" as="font" type="font/woff2" crossorigin>\n',
         # começa a abrir as fontes antes de o texto existir, para a primeira imagem da página já sair com elas
-        'cedo': '' if pagina in ('suporte', 'politica') else '<script>document.fonts.forEach(f=>/R$/.test(f.family)||f.load())</script>\n',
+        'cedo': '' if pagina in TEXTOS else '<script>document.fonts.forEach(f=>/R$/.test(f.family)||f.load())</script>\n',
         'dados': dados_estruturados(pagina, i, datas),
         'classe': 'guia' if eh_guia else pagina, 'cor': G[i][pagina]['cor'] if eh_guia else 'az', 'pular': t['pular'], 'inicio': caminho('inicial', i), 'logo': attr(t['logo']), 'menu': attr(t['menu']),
         'links': ''.join(f'<a href="{base}#{t["ids"][k]}">{t["menu_" + k]}</a>' for k in ['funcoes', 'adaptador', 'guias', 'duvidas']),
@@ -332,7 +335,7 @@ def datar(pagina, i, datas):
         g = G[i][pagina]
         texto = g['h1'] + g['corpo']
     elif pagina == 'inicial':
-        texto = json.dumps({k: v for k, v in T[i].items() if k not in ('suporte', 'politica', 'guia')}, ensure_ascii=False, sort_keys=True) + str(LOJA[i]['na_loja'])
+        texto = json.dumps({k: v for k, v in T[i].items() if k not in (*TEXTOS, 'guia')}, ensure_ascii=False, sort_keys=True) + str(LOJA[i]['na_loja'])
     else:
         texto = ler('conteudo', f'{pagina}.{i}.html')
     marca = hashlib.sha256(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', texto)).strip().encode()).hexdigest()[:16]
@@ -387,6 +390,8 @@ def main():
             destino.parent.mkdir(parents=True, exist_ok=True)
             destino.write_text(saida, encoding='utf-8')
             paginas += 1
+            if pagina in SEM_DIVULGAR:
+                continue
             outras = ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{SITE}{caminho(pagina, x)}"/>' for h, x in [(LANG[x], x) for x in IDIOMAS] + [('x-default', 'en')])
             mapa.append(f'<url><loc>{SITE}{c}</loc><lastmod>{datas[c]["mudou"]}</lastmod>{outras}</url>')
     (a.em / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(mapa) + '\n</urlset>\n', encoding='utf-8')

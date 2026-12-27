@@ -80,5 +80,6 @@
   "avisos": ["Don’t handle the phone while driving, and obey traffic laws. The screens come from the app’s simulator, and the trip shown is made up.", "Apple, iPhone and App Store are trademarks of Apple Inc. ELM327 is a trademark of Elm Electronics."]},
  "guia": {"inicio": "Home", "trilha": "You are here", "por": "By OBDash", "atualizado": "updated", "leia": "Read next", "chamada": ["Read your car", "with your iPhone"], "chamada_p": "OBDash shows a live dashboard, explains fault codes in plain English and times your 0–100 km/h. It needs an OBD2 adapter with Bluetooth LE.", "conheca": "See what OBDash does"},
  "suporte": {"titulo": "OBDash Support: connection, trips and car data", "descricao": "Help for OBDash, the OBD2 scanner app for iPhone: adapter not showing up, empty widgets, trips without a map, fuel economy and how to contact us."},
- "politica": {"titulo": "OBDash Privacy Policy for the iPhone app", "descricao": "What the OBDash app reads from the car and the iPhone, where it’s stored and how to delete it. The app collects no data and has no account and no ads."}
+ "politica": {"titulo": "OBDash Privacy Policy for the iPhone app", "descricao": "What the OBDash app reads from the car and the iPhone, where it’s stored and how to delete it. The app collects no data and has no account and no ads."},
+ "politica-android": {"titulo": "OBDash Privacy Policy for the Android app", "descricao": "What the OBDash app for Android reads from the car and the phone, and where it is kept."}
 }
