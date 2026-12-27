@@ -10,7 +10,7 @@
 --texto:Texto,TextoR,"Segoe UI",sans-serif;--numero:Numero,NumeroR,sans-serif;--mono:Mono,Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--fundo);color:var(--cinza);font:500 18px/1.5 var(--texto);overflow-x:clip}
+body{margin:0;background:var(--fundo);color:var(--cinza);font:500 18px/1.5 var(--texto);overflow-x:clip;overflow-wrap:break-word}
 img{display:block;max-width:100%;height:auto}
 a{color:var(--ci)}
 :focus-visible{outline:3px solid var(--am);outline-offset:3px;border-radius:4px}
@@ -48,7 +48,7 @@ p{margin:0;max-width:56ch;text-wrap:pretty}
 .acoes a:not(.selo){display:inline-block;color:#fff;font:700 18px/44px var(--texto);text-underline-offset:5px}
 .fora{border:1px solid #6b7888;background:#0a0e13cc;border-radius:12px;padding:14px 18px;text-align:left;max-width:44ch}
 .fora strong{color:#fff;display:block}
-.ver{display:inline-block;color:#fff;font-weight:700;padding-block:10px;text-underline-offset:5px;text-decoration-color:var(--c);text-decoration-thickness:2px}
+.ver{display:inline-block;max-width:100%;color:#fff;font-weight:700;padding-block:10px;text-underline-offset:5px;text-decoration-color:var(--c);text-decoration-thickness:2px}
 .fone{border-radius:13.5% / 6.4%;padding:2.6%;background:linear-gradient(118deg,#8d939d,#33363d 14%,#50545d 38%,#1d1f24 62%,#6a6f79 88%,#2a2d33);position:relative;box-shadow:0 30px 70px #000c,0 0 110px color-mix(in srgb,var(--c) 38%,transparent)}
 .fone>*{display:block;border-radius:11.5% / 5.4%;overflow:hidden;border:solid #000;border-width:clamp(2px,.4vw,5px);background:#000;width:100%}
 .fone img{width:100%}

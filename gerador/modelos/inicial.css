@@ -49,16 +49,18 @@ radial-gradient(60% 40% at 50% 84%,#0b5a86 0,transparent 100%)}
 .f:nth-of-type(odd) .w{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
 .f:nth-of-type(odd) .img{order:-1}
 .f:nth-of-type(even){--gx:76%}
-.f .t{display:grid;gap:22px}
+.f .t{display:grid;gap:22px;color:#d6dde5}
 .f .img{perspective:1500px;display:grid;justify-items:center}
 .f .fone{width:min(330px,76%);transform:rotateY(var(--ry,14deg)) rotate(var(--rz,-3deg))}
 .f:nth-of-type(even) .fone{--ry:-14deg;--rz:3deg}
 .f .fone.deitado{width:min(620px,104%)}
 .aviso{color:#fff;border-top:2px solid var(--c);padding-top:14px;font-size:16px}
+/* em telas estreitas o rastro passa por trás do texto: fica mais fraco para não atrapalhar a leitura */
+@media(max-width:1100px){.trilha{opacity:.24}}
 @media(max-width:760px){
 .topo .w,.f .w,.f:nth-of-type(odd) .w{grid-template-columns:minmax(0,1fr)}
 .f:nth-of-type(odd) .img{order:0}
-#vivo{width:112%;margin-left:-6%}.tras{width:32%;top:12px}.cena{padding-top:40px}.trilha{opacity:.42}
+#vivo{width:112%;margin-left:-6%}.tras{width:32%;top:12px}.cena{padding-top:40px}.trilha{opacity:.2}
 }
 
 /* adaptador */

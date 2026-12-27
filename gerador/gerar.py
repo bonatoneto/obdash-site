@@ -70,10 +70,10 @@ def frances(texto):
 
 
 def juntos(texto):
-    """0–100, 80–120 e parecidos não quebram de linha no meio."""
+    """0–100, 9,20 s, 40 km/h e parecidos não quebram de linha no meio."""
     partes = re.split(r'(<[^>]*>)', texto)
     for n in range(0, len(partes), 2):
-        partes[n] = re.sub(r'\d+–\d+(?: km/h)?', r'<span class="j">\g<0></span>', partes[n])
+        partes[n] = re.sub(r'±?\d[\d.,]*(?:–\d+)? (?:km/h|bar|s|m)\b|\d+–\d+', r'<span class="j">\g<0></span>', partes[n])
     return ''.join(partes)
 
 
