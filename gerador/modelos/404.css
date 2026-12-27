@@ -1,0 +1,4 @@
+main{background:radial-gradient(60% 60% at 80% 0,#6d3c06,transparent);margin-top:-180px;padding:220px 0 100px;min-height:100vh}
+main .w{display:grid;gap:24px}
+main ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+main li a{display:inline-block;padding-block:10px;font-weight:700}

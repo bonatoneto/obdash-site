@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /gerador/
+
+Sitemap: https://obdash.com.br/sitemap.xml

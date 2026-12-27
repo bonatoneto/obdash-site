@@ -1,0 +1,24 @@
+<div class="topo"><div class="w">
+<h1><span class="oque">{{oque}}</span> {{h1a}} <b>{{h1b}}</b></h1>
+<div class="lado"><p>{{abertura}}</p>
+<div class="acoes">{{baixar}}<a href="#{{id_adaptador}}">{{link_adaptador}}</a></div></div>
+<div class="cena">
+<div class="tras e" aria-hidden="true"><div class="fone" style="--c:var(--vm)">{{tras_e}}</div></div>
+<div class="tras d" aria-hidden="true"><div class="fone" style="--c:var(--vd)">{{tras_d}}</div></div>
+<div id="vivo"><div class="fone deitado">{{painel}}</div></div>
+<div class="legenda"><span>{{legenda}}</span><button type="button" id="pausa" data-mover="{{mover}}">{{pausar}}</button></div>
+</div>
+</div></div>
+<div class="mundo" id="{{id_funcoes}}">
+<svg class="trilha" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="cor" x1="0" y1="0" x2="0" y2="600" gradientUnits="userSpaceOnUse"><stop offset=".08" stop-color="#30d158"/><stop offset=".25" stop-color="#ff453a"/><stop offset=".42" stop-color="#ff9a1f"/><stop offset=".58" stop-color="#2fa8ff"/><stop offset=".75" stop-color="#30d158"/><stop offset=".92" stop-color="#4cc2ff"/></linearGradient></defs>{{rastro}}</svg>
+{{secoes}}</div>
+<section class="adap" id="{{id_adaptador}}"><div class="w">
+<div>{{ad_h}}<p>{{ad_p}}</p>
+<fieldset><legend>{{ad_pergunta}}</legend>{{ad_opcoes}}</fieldset>
+<div id="resp" role="status">{{ad_respostas}}</div></div>
+<div><ol>{{ad_passos}}</ol><p>{{ad_sem}}</p><p>{{ad_guia}}</p></div>
+</div></section>
+<section class="priv"><div class="w">{{pr_h}}<div><p>{{pr_p}}</p><p>{{pr_link}}</p></div></div></section>
+<section class="guias" id="{{id_guias}}"><div class="w"><h2>{{gu_h}}</h2><p>{{gu_p}}</p><ul class="lista">{{gu_cartoes}}</ul></div></section>
+<section class="faq" id="{{id_duvidas}}"><div class="w"><h2>{{du_h}}</h2><div class="l"><div>{{du_a}}</div><div>{{du_b}}</div></div></div></section>
+<section class="fim"><div class="w">{{fim}}<div class="acoes">{{baixar}}</div></div></section>

@@ -1,0 +1,8 @@
+{
+ "_leia": "Único lugar que diz em que idiomas o app já pode ser baixado. Quando abrir um país, troque na_loja para true no idioma dele e rode python3 gerador/gerar.py: o selo, o aviso da App Store no iPhone e os dados estruturados aparecem, e o texto 'ainda não chegou' some.",
+ "pt": {"na_loja": true, "endereco": "https://apps.apple.com/br/app/id6851353993"},
+ "en": {"na_loja": false, "endereco": "https://apps.apple.com/app/id6851353993"},
+ "es": {"na_loja": false, "endereco": "https://apps.apple.com/app/id6851353993"},
+ "fr": {"na_loja": false, "endereco": "https://apps.apple.com/fr/app/id6851353993"},
+ "de": {"na_loja": false, "endereco": "https://apps.apple.com/de/app/id6851353993"}
+}
