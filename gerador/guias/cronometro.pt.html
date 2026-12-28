@@ -1,21 +1,24 @@
 url: guias/medir-0-a-100-iphone/
 cor: ab
 tela: 04-puxada
-titulo: Como medir 0 a 100 com o iPhone: GPS, OBD2 e precisão
-descricao: Meça o 0 a 100 km/h com o iPhone pela velocidade do carro (OBD2) ou pelo GPS. Veja o que muda o tempo e como comparar. Só em local fechado e autorizado.
-curto: Como medir 0 a 100 com o iPhone
-resumo: GPS ou OBD2, o passo a passo, como ler o resultado e o que muda o tempo.
-h1: Como medir 0 a 100 <b>com o iPhone</b>
+titulo: App para medir 0 a 100 no iPhone: GPS ou OBD2
+descricao: Qual app usar para medir 0 a 100 km/h no iPhone: só com GPS ou com adaptador OBD2. O que comprar, a precisão de cada um e o passo a passo.
+curto: App para medir 0 a 100 no iPhone
+resumo: Só GPS ou com OBD2, o que comprar, a precisão e o passo a passo.
+h1: App para medir 0 a 100 <b>no iPhone: GPS ou OBD2</b>
 ---
 <p class="perigo"><strong>Só em local fechado, seguro e autorizado. Nunca em via pública.</strong> Uma pista com evento aberto a carros de rua é o lugar certo.</p>
-<p class="resposta"><strong>Resposta curta.</strong> Há dois jeitos: pelo GPS do iPhone, sem acessório, ou pela velocidade que o próprio carro informa, com um adaptador OBD2. O OBDash usa o segundo. O cronômetro começa sozinho quando o carro se move, para nos 100 km/h e mostra o tempo com a margem de ±0,1 s, o gráfico de boost e RPM e a sua melhor marca.</p>
+<p class="resposta"><strong>Resposta curta.</strong> Há dois tipos de app. O que usa só o GPS do iPhone não precisa de acessório. O que usa a velocidade do próprio carro precisa de um adaptador OBD2 e mostra também a rotação e, em carro turbo que informe, o boost. O <strong>OBDash</strong>, que é o nosso, é do segundo tipo: o cronômetro começa sozinho, para nos 100 km/h e mostra o tempo com a margem de ±0,1 s. Hoje é grátis.</p>
 
-<h2>GPS ou OBD2: o que cada um mede</h2>
-<ul class="cartoes">
-<li><h3>GPS do iPhone</h3><p>Mede a velocidade em relação ao chão e não precisa de acessório. Mas a posição costuma chegar perto de uma vez por segundo e com atraso, e piora com prédios e cobertura.</p></li>
-<li><h3>OBD2 do carro</h3><p>Mede pela rotação das rodas e chega várias vezes por segundo, junto com RPM e boost. Mas pneu de outra medida, gasto ou murcho muda o número.</p></li>
-<li><h3>Velocímetro filmado</h3><p>É o menos confiável: o ponteiro costuma marcar um pouco mais que a velocidade real, e o tempo sai melhor do que é.</p></li>
-</ul>
+<h2>GPS ou OBD2: qual tipo de app escolher</h2>
+<table class="comparar" role="table" aria-label="App só com GPS e app com OBD2">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Tipo de app</th><th scope="col" role="columnheader">O que comprar</th><th scope="col" role="columnheader">De onde vem a velocidade</th><th scope="col" role="columnheader">O que mais mostra</th><th scope="col" role="columnheader">Ponto fraco</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader">App só com GPS</th><td role="cell" data-l="O que comprar">Nada</td><td role="cell" data-l="De onde vem a velocidade">Do GPS: mede em relação ao chão</td><td role="cell" data-l="O que mais mostra">Distância e velocidade</td><td role="cell" data-l="Ponto fraco">A posição costuma chegar perto de uma vez por segundo, com atraso, e piora com prédios e cobertura</td></tr>
+<tr role="row"><th scope="row" role="rowheader">App com OBD2, como o OBDash</th><td role="cell" data-l="O que comprar">Um adaptador OBD2</td><td role="cell" data-l="De onde vem a velocidade">Da rotação das rodas, várias vezes por segundo</td><td role="cell" data-l="O que mais mostra">Rotação e, se o carro informar, boost</td><td role="cell" data-l="Ponto fraco">Pneu de outra medida, gasto ou murcho muda o número</td></tr>
+</tbody>
+</table>
+<p>Filmar o velocímetro é o jeito menos confiável: o ponteiro costuma marcar um pouco mais que a velocidade real, e o tempo sai melhor do que é.</p>
 <p>O OBDash cronometra pelo OBD2 e usa o GPS para conferir. Com a localização ligada, ele compara as duas velocidades quando você anda em ritmo constante, acima de 40 km/h. Depois de cinco trechos assim, passa a corrigir a velocidade do carro.</p>
 
 <h2>Passo a passo</h2>
@@ -49,3 +52,13 @@ h1: Como medir 0 a 100 <b>com o iPhone</b>
 
 <h2>Para comparar, use a retomada</h2>
 <p>O 0–100 depende muito da largada. Para saber se uma mudança no carro fez efeito, as retomadas de 60–100 e 80–120 km/h dizem mais, porque o carro já está andando. O OBDash mede as duas, além de 0–60, 0–200 km/h, 1/8 e 1/4 de milha. O aviso é o mesmo: só em local fechado, seguro e autorizado, nunca em via pública.</p>
+
+<h2>Perguntas comuns</h2>
+<h3>Precisa de adaptador?</h3>
+<p>No OBDash, sim: um adaptador OBD2 com Bluetooth LE. Para medir sem acessório, use um app que funcione só com o GPS. A <a href="{{guia:comparativo}}">comparação de seis apps</a> mostra um que faz isso.</p>
+<h3>É grátis?</h3>
+<p>O OBDash hoje é grátis, sem anúncios e sem compra dentro do app. O adaptador é pago à parte.</p>
+<h3>Qual é a precisão?</h3>
+<p>No OBDash, a margem é de ±0,1 s, e ela aparece junto do resultado. Um pneu de outra medida pode mudar o tempo em mais do que isso, por isso o app confere a velocidade pelo GPS.</p>
+<h3>Dá para ver o boost durante a puxada?</h3>
+<p>Dá, se o carro for turbo e informar a pressão no coletor. O gráfico do resultado mostra a curva. Veja <a href="{{guia:turbo}}">como o app lê a pressão do turbo</a>.</p>

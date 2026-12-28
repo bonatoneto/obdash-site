@@ -76,8 +76,8 @@
  },
  "/guias/adaptador-obd2-iphone/": {
   "criada": "2026-12-26",
-  "mudou": "2026-12-26",
-  "marca": "c6d4338b93060895"
+  "mudou": "2026-12-28",
+  "marca": "5dee4415a5a7cd1f"
  },
  "/en/guides/obd2-adapter-iphone/": {
   "criada": "2026-12-26",
@@ -126,8 +126,8 @@
  },
  "/guias/medir-0-a-100-iphone/": {
   "criada": "2026-12-26",
-  "mudou": "2026-12-26",
-  "marca": "9303544c2f001e15"
+  "mudou": "2026-12-28",
+  "marca": "f75578b6082b9e8e"
  },
  "/en/guides/measure-0-100-kmh-iphone/": {
   "criada": "2026-12-26",
@@ -178,5 +178,10 @@
   "criada": "2026-12-27",
   "mudou": "2026-12-27",
   "marca": "23d9f9d5851a98db"
+ },
+ "/guias/pressao-do-turbo-obd2-iphone/": {
+  "criada": "2026-12-28",
+  "mudou": "2026-12-28",
+  "marca": "c2a3ffb9ce5bbc04"
  }
 }

@@ -19,9 +19,9 @@ IDIOMAS = ['pt', 'en', 'es', 'fr', 'de']
 LANG = {'pt': 'pt-BR', 'en': 'en', 'es': 'es', 'fr': 'fr', 'de': 'de'}
 OG = {'pt': 'pt_BR', 'en': 'en_US', 'es': 'es_LA', 'fr': 'fr_FR', 'de': 'de_DE'}
 NOME = {'pt': 'Português', 'en': 'English', 'es': 'Español', 'fr': 'Français', 'de': 'Deutsch'}
-GUIAS = ['comparativo', 'adaptador', 'luz', 'cronometro']
-# Guias que não existem nos cinco idiomas. A comparação usa preços e notas da App Store do Brasil.
-SO_EM = {'comparativo': ['pt']}
+GUIAS = ['comparativo', 'adaptador', 'luz', 'cronometro', 'turbo']
+# Guias que não existem nos cinco idiomas. A comparação usa preços e notas da App Store do Brasil, e o do turbo ainda não foi traduzido.
+SO_EM = {'comparativo': ['pt'], 'turbo': ['pt']}
 TEXTOS = ['suporte', 'politica', 'politica-android']  # o texto vem dos apps, com a aparência de texto.css
 PAGINAS = ['inicial'] + TEXTOS + GUIAS
 # No ar para a ficha da Google Play e para o app, mas fora do mapa do site e do llms.txt até o app Android sair na loja.
@@ -86,7 +86,7 @@ def juntos(texto):
     """0–100, 9,20 s, 40 km/h e parecidos não quebram de linha no meio."""
     partes = re.split(r'(<[^>]*>)', texto)
     for n in range(0, len(partes), 2):
-        partes[n] = re.sub(r'±?\d[\d.,]*(?:–\d+)? (?:km/h|bar|s|m)\b|\d+–\d+', r'<span class="j">\g<0></span>', partes[n])
+        partes[n] = re.sub(r'±?\d[\d.,]*(?:–\d+)? (?:km/h|kPa|bar|s|m)\b|\d+–\d+', r'<span class="j">\g<0></span>', partes[n])
     return ''.join(partes)
 
 

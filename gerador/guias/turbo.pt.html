@@ -1,0 +1,72 @@
+url: guias/pressao-do-turbo-obd2-iphone/
+cor: az
+tela: 02-boost
+titulo: Pressão do turbo pelo OBD2: como ver o boost no iPhone
+descricao: Veja a pressão do turbo no iPhone com um adaptador OBD2, sem instalar manômetro. De onde vem o número, até quantos bar a leitura chega e o que muda na altitude.
+curto: Como ver a pressão do turbo pelo OBD2
+resumo: De onde vem o boost, até quantos bar a leitura chega e por que ele some em alguns carros.
+h1: Pressão do turbo pelo OBD2: <b>como ver o boost no iPhone</b>
+---
+<p class="resposta"><strong>Resposta curta.</strong> Dá para ver com um adaptador OBD2 e um app que mostre o boost, sem instalar manômetro. O app lê a pressão no coletor de admissão, desconta a pressão do ar e mostra o que sobra em bar. Há dois limites: o carro precisa informar essa pressão, e a leitura mais comum para perto de 1,5 bar.</p>
+<p class="quem">Nós fazemos o OBDash, o app usado nos exemplos desta página.</p>
+
+<h2>De onde vem o número</h2>
+<p>O carro não informa o boost pronto. Ele informa a pressão absoluta no coletor, que já inclui a pressão do ar em volta. Falta fazer a conta:</p>
+<dl class="partes">
+<div><dt>227</dt><dd>kPa no coletor, com o pé no fundo. É o que o sensor do carro mede.</dd></div>
+<div><dt>101</dt><dd>kPa de pressão do ar ao nível do mar. É o que se desconta.</dd></div>
+<div><dt>1,26</dt><dd>bar de boost: a diferença de 126 kPa, dividida por 100.</dd></div>
+</dl>
+<p>O OBDash faz essa conta sozinho e mostra o pico ao lado. Se outro app marcar perto de 1 bar com o motor desligado, ele está mostrando a pressão absoluta, sem descontar o ar.</p>
+[[tela 02-boost | Painel do OBDash com o boost em 1,26 bar num arco grande, o pico, a rotação, a marcha, a temperatura do ar de admissão e a do líquido. | O boost num painel montado no OBDash. Tela do simulador do app.]]
+
+<h2>Até quantos bar dá para ler</h2>
+<p>A leitura padrão da pressão no coletor vai só até 255 kPa. Tirando o ar, sobra <strong>cerca de 1,5 bar ao nível do mar</strong> e 1,6 bar em São Paulo.</p>
+<ul>
+<li><strong>Se o turbo passa disso</strong>, como pode acontecer em motor preparado e em alguns diesel, o número trava nesse teto. A pressão real é maior que a da tela.</li>
+<li><strong>Alguns carros têm uma segunda leitura</strong>, com faixa maior. Em Ajustes › Todos os dados, procure “Controle da pressão do turbo”. O painel do OBDash usa a leitura padrão.</li>
+</ul>
+<p>Para acertar um motor preparado, use um manômetro ligado ao coletor.</p>
+
+<h2>A altitude muda a conta</h2>
+<p>Quanto mais alta a cidade, menor a pressão do ar. Em Brasília, ela é cerca de 13 kPa menor que no litoral. Um app que desconta sempre o valor do nível do mar mostra ali 0,13 bar a menos de boost.</p>
+<p>O OBDash usa a pressão do ar que o carro informa. Se o carro não informa, usa o barômetro do iPhone, com a sua permissão, ou a pressão do coletor lida com o motor desligado. Sem nenhuma das três, ele desconta o valor do nível do mar e avisa no painel: “pressão do ar presumida”.</p>
+
+<h2>Passo a passo</h2>
+<ol class="passos">
+<li><h3>Conecte o adaptador</h3><p>Ele vai na tomada de diagnóstico do carro. O OBDash usa Bluetooth LE: veja <a href="{{guia:adaptador}}">qual adaptador funciona no iPhone</a>.</p></li>
+<li><h3>Ligue a ignição e abra o Painel</h3><p>Com o motor ainda desligado, o boost fica perto de zero.</p></li>
+<li><h3>Confira o boost no Painel</h3><p>O painel inicial do OBDash já traz o boost num arco grande. Se quiser mais, em Ajustes › Editar Painel há o modelo Turbo, que junta boost, wastegate, válvula de alívio, ar de admissão e mistura.</p></li>
+<li><h3>Dê a partida</h3><p>Num motor a gasolina ou flex, o número cai abaixo de zero na marcha lenta. É o vácuo do coletor, e mostra que a leitura funciona.</p></li>
+<li><h3>Veja a curva depois de parar</h3><p>Dirija olhando para a rua. O pico fica no Painel. Se você gravou um log, a curva inteira do boost aparece na aba Logs.</p></li>
+</ol>
+<p class="perigo"><strong>Pé no fundo, só em local fechado, seguro e autorizado. Nunca em via pública.</strong> Quem dirige não olha para a tela.</p>
+[[tela 02-turbo | Modelo Turbo do Painel do OBDash: boost real de 1,20 bar, wastegate, tempo da válvula de alívio, ar após o intercooler, mistura sob carga e pressão do rail. | O modelo Turbo. O que o carro não informa aparece como “não fornece”.]]
+
+<h2>Como ler o boost</h2>
+<ul>
+<li><strong>Abaixo de zero:</strong> vácuo. É o normal em marcha lenta e com o pé leve, em motor a gasolina ou flex. No diesel, costuma ficar perto de zero.</li>
+<li><strong>Perto de zero:</strong> a pressão no coletor é igual à do ar.</li>
+<li><strong>Acima de zero:</strong> o turbo está empurrando ar para o motor.</li>
+<li><strong>Quedas rápidas:</strong> trocas de marcha ou pé fora do acelerador.</li>
+</ul>
+<p>Não existe um boost certo para todos os carros. O melhor é comparar o carro com ele mesmo, na mesma marcha e com clima parecido. Em Saúde do motor, o OBDash faz isso: compara o pico da volta com o maior que o seu carro já mostrou. O alerta automático de boost fica 20% acima do que ele costuma fazer com o pé no fundo.</p>
+<p>Se a pressão caiu e a luz da injeção acendeu, leia os códigos. O P0299 indica pressão abaixo do esperado, e o P0234, acima do limite. Veja <a href="{{guia:luz}}">o que fazer com a luz acesa</a>.</p>
+
+<h2>Por que o boost não aparece</h2>
+<ul>
+<li><strong>O carro não informa a pressão no coletor.</strong> Alguns só informam o fluxo de ar. O painel mostra “Boost · sem dados”, e trocar de adaptador ou de app que use a mesma leitura não resolve.</li>
+<li><strong>O motor não tem turbo.</strong> O número existe, mas fica abaixo de zero ou perto dele, mesmo com o pé no fundo. Para esses, o OBDash tem o componente Vácuo do coletor.</li>
+<li><strong>O adaptador não conectou.</strong> O guia do adaptador mostra em que etapa a conexão parou.</li>
+</ul>
+
+<h2>Leitura pelo OBD2 ou manômetro instalado?</h2>
+<ul class="cartoes">
+<li><h3>Pelo OBD2</h3><p>Não precisa furar nem passar mangueira, e o boost vem junto com rotação, marcha e temperatura. Em troca, chega algumas vezes por segundo e tem o teto de 1,5 bar.</p></li>
+<li><h3>Manômetro</h3><p>Mede direto no coletor, responde na hora e vai até onde a escala dele permitir. Em troca, precisa de instalação e mostra só a pressão.</p></li>
+</ul>
+<p>Para acompanhar um carro original, o OBD2 costuma bastar.</p>
+
+<h2>Qual app mostra a pressão do turbo no iPhone</h2>
+<p>O OBDash mostra, e hoje é grátis, sem anúncios. Precisa de iPhone com iOS 17 e de um adaptador Bluetooth LE. Outros apps de scanner também leem sensores ao vivo. Para escolher, veja <a href="{{guia:comparativo}}">seis apps comparados</a>.</p>
+<p>Quer ver antes de comprar o adaptador? O app tem um simulador que repete uma volta real gravada, com o boost subindo.</p>
