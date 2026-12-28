@@ -19,7 +19,9 @@ IDIOMAS = ['pt', 'en', 'es', 'fr', 'de']
 LANG = {'pt': 'pt-BR', 'en': 'en', 'es': 'es', 'fr': 'fr', 'de': 'de'}
 OG = {'pt': 'pt_BR', 'en': 'en_US', 'es': 'es_LA', 'fr': 'fr_FR', 'de': 'de_DE'}
 NOME = {'pt': 'Português', 'en': 'English', 'es': 'Español', 'fr': 'Français', 'de': 'Deutsch'}
-GUIAS = ['adaptador', 'luz', 'cronometro']
+GUIAS = ['comparativo', 'adaptador', 'luz', 'cronometro']
+# Guias que não existem nos cinco idiomas. A comparação usa preços e notas da App Store do Brasil.
+SO_EM = {'comparativo': ['pt']}
 TEXTOS = ['suporte', 'politica', 'politica-android']  # o texto vem dos apps, com a aparência de texto.css
 PAGINAS = ['inicial'] + TEXTOS + GUIAS
 # No ar para a ficha da Google Play e para o app, mas fora do mapa do site e do llms.txt até o app Android sair na loja.
@@ -43,7 +45,15 @@ def ler_guia(nome, i):
     return {**dict(l.split(': ', 1) for l in cabeca.splitlines()), 'corpo': corpo}
 
 
-G = {i: {g: ler_guia(g, i) for g in GUIAS} for i in IDIOMAS}
+def idiomas(pagina):
+    return SO_EM.get(pagina, IDIOMAS)
+
+
+def guias(i):
+    return [g for g in GUIAS if i in idiomas(g)]
+
+
+G = {i: {g: ler_guia(g, i) for g in guias(i)} for i in IDIOMAS}
 
 
 def caminho(pagina, i):
@@ -186,7 +196,7 @@ def inicial(i, datas):
         'ad_passos': ''.join(f'<li><strong>{x[0]}</strong>{x[1]}</li>' for x in a['passos']), 'ad_sem': a['sem'],
         'ad_guia': f'<a class="ver" href="{caminho("adaptador", i)}">{a["guia"]}</a>',
         'pr_h': titulo2(t['privacidade']['h']), 'pr_p': t['privacidade']['p'], 'pr_link': f'<a href="{caminho("politica", i)}">{t["privacidade"]["link"]}</a>',
-        'gu_h': t['guias']['h'], 'gu_p': t['guias']['p'], 'gu_cartoes': cartoes(i, GUIAS, 'h3'),
+        'gu_h': t['guias']['h'], 'gu_p': t['guias']['p'], 'gu_cartoes': cartoes(i, guias(i), 'h3'),
         'fi_h': t['ficha']['h'], 'fi_p': t['ficha']['p'], 'fi_legenda': t['ficha']['legenda'],
         'fi_linhas': ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a, b in ficha(i)),
         'fi_data': f'{t["guia"]["atualizado"]} <time datetime="{datas["mudou"]}">{data_extensa(i, datas["mudou"])}</time>',
@@ -196,8 +206,8 @@ def inicial(i, datas):
 
 # ---------- guias
 
-def cartoes(i, guias, tag):
-    return ''.join(f'<li style="--c:var(--{G[i][g]["cor"]})"><{tag}><a href="{caminho(g, i)}">{G[i][g]["curto"]}</a></{tag}><p>{G[i][g]["resumo"]}</p></li>' for g in guias)
+def cartoes(i, lista, tag):
+    return ''.join(f'<li style="--c:var(--{G[i][g]["cor"]})"><{tag}><a href="{caminho(g, i)}">{G[i][g]["curto"]}</a></{tag}><p>{G[i][g]["resumo"]}</p></li>' for g in lista)
 
 
 def guia(nome, i, datas):
@@ -214,7 +224,7 @@ def guia(nome, i, datas):
     return preenche(ler('modelos', 'guia.html'), {
         'cor': g['cor'], 'trilha': attr(t['guia']['trilha']), 'inicio': t['guia']['inicio'], 'url_inicio': caminho('inicial', i), 'curto': g['curto'], 'h1': g['h1'],
         'por': t['guia']['por'], 'atualizado': t['guia']['atualizado'], 'iso': datas['mudou'], 'data': data_extensa(i, datas['mudou']),
-        'abre': abre.strip(), 'blocos': '\n'.join(partes), 'leia': t['guia']['leia'], 'outros': cartoes(i, [x for x in GUIAS if x != nome], 'h3'),
+        'abre': abre.strip(), 'blocos': '\n'.join(partes), 'leia': t['guia']['leia'], 'outros': cartoes(i, [x for x in guias(i) if x != nome], 'h3'),
         'chamada': titulo2(t['guia']['chamada']), 'chamada_p': t['guia']['chamada_p'], 'baixar': baixar(i),
         'conheca': f'<a href="{caminho("inicial", i)}">{t["guia"]["conheca"]}</a>'})
 
@@ -289,8 +299,10 @@ def monta(pagina, i, datas):
     eh_guia = pagina in GUIAS
     titulo, descricao, og_t, og_d = dados_da_pagina(pagina, i)
     url = SITE + caminho(pagina, i)
-    outras = [f'<link rel="alternate" hreflang="{LANG[x]}" href="{SITE}{caminho(pagina, x)}">' for x in IDIOMAS]
-    outras.append(f'<link rel="alternate" hreflang="x-default" href="{SITE}{caminho(pagina, "en")}">')
+    tem = idiomas(pagina)
+    outras = [f'<link rel="alternate" hreflang="{LANG[x]}" href="{SITE}{caminho(pagina, x)}">' for x in tem] if len(tem) > 1 else []
+    if 'en' in tem:
+        outras.append(f'<link rel="alternate" hreflang="x-default" href="{SITE}{caminho(pagina, "en")}">')
     cartao = f'{SITE}/img/compartilhar/{pagina if eh_guia else "inicial"}-{i}.jpg'
     if eh_guia:
         corpo, tipo = guia(pagina, i, datas), 'article'
@@ -302,12 +314,13 @@ def monta(pagina, i, datas):
     if pagina not in TEXTOS:
         corpo = juntos(corpo)
     base = '' if pagina == 'inicial' else caminho('inicial', i)
-    idioma = lambda x: f'<li><a href="{caminho(pagina, x)}" lang="{LANG[x]}" hreflang="{LANG[x]}"{" aria-current=page" if x == i else ""}>{NOME[x]}</a></li>'.replace('=page', '="page"')
+    # onde a página não existe, o menu de idiomas leva à inicial
+    idioma = lambda x: f'<li><a href="{caminho(pagina if x in tem else "inicial", x)}" lang="{LANG[x]}" hreflang="{LANG[x]}"{" aria-current=page" if x == i else ""}>{NOME[x]}</a></li>'.replace('=page', '="page"')
     r = t['rodape']
     valores = {
         'lang': LANG[i], 'titulo': html.escape(titulo, quote=False), 'descricao': attr(descricao), 'url': url, 'outras': '\n'.join(outras),
         'itunes': f'<meta name="apple-itunes-app" content="app-id={APP}">\n' if LOJA[i]['na_loja'] and pagina != 'politica-android' else '',
-        'og_tipo': tipo, 'og_locale': OG[i], 'og_outros': '\n'.join(f'<meta property="og:locale:alternate" content="{OG[x]}">' for x in IDIOMAS if x != i),
+        'og_tipo': tipo, 'og_locale': OG[i], 'og_outros': '\n'.join(f'<meta property="og:locale:alternate" content="{OG[x]}">' for x in tem if x != i),
         'og_titulo': attr(og_t), 'og_descricao': attr(og_d), 'og_imagem': cartao, 'og_alt': attr(og_t),
         'css': css('comum', 'texto') if pagina in TEXTOS else com_fontes(css('comum', 'guia' if eh_guia else 'inicial')),
         'fontes': '' if pagina in TEXTOS else '<link rel="preload" href="/fontes/Barlow-Bold.woff2" as="font" type="font/woff2" crossorigin>\n',
@@ -318,7 +331,7 @@ def monta(pagina, i, datas):
         'links': ''.join(f'<a href="{base}#{t["ids"][k]}">{t["menu_" + k]}</a>' for k in ['funcoes', 'adaptador', 'guias', 'duvidas']),
         'idioma': t['idioma'], 'nome_idioma': NOME[i], 'idiomas': ''.join(map(idioma, IDIOMAS)),
         'corpo': corpo, 'rodape_nome': attr(r['nome']), 'email': EMAIL, 'aviso1': r['avisos'][0], 'aviso2': r['avisos'][1],
-        'rodape_guias': ''.join(f'<li><a href="{caminho(g, i)}">{G[i][g]["curto"]}</a></li>' for g in GUIAS),
+        'rodape_guias': ''.join(f'<li><a href="{caminho(g, i)}">{G[i][g]["curto"]}</a></li>' for g in guias(i)),
         'rodape_app': ''.join(f'<li><a href="{caminho(p, i)}">{r[p]}</a></li>' for p in ['suporte', 'politica']),
         'guias': t['guias']['h'],
         'js': js('comum', 'inicial') if pagina == 'inicial' else js('comum'),
@@ -354,7 +367,7 @@ def llms():
         linhas += [f'- {a}: {b}' for a, b in ficha(i)] + ['']
     for i in ['pt', 'en', 'es', 'fr', 'de']:
         linhas += [f'## {NOME[i]}', '']
-        for pagina in ['inicial'] + GUIAS + ['suporte', 'politica']:
+        for pagina in ['inicial'] + guias(i) + ['suporte', 'politica']:
             titulo, descricao, *_ = dados_da_pagina(pagina, i)
             linhas.append(f'- [{titulo}]({SITE}{caminho(pagina, i)}): {descricao}')
         linhas.append('')
@@ -382,7 +395,7 @@ def main():
     datas = json.loads(arq.read_text()) if arq.exists() else {}
     paginas, mapa = 0, []
     for pagina in PAGINAS:
-        for i in IDIOMAS:
+        for i in idiomas(pagina):
             c = caminho(pagina, i)
             saida = monta(pagina, i, datar(pagina, i, datas))
             confere_letras(c, saida)
@@ -392,7 +405,8 @@ def main():
             paginas += 1
             if pagina in SEM_DIVULGAR:
                 continue
-            outras = ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{SITE}{caminho(pagina, x)}"/>' for h, x in [(LANG[x], x) for x in IDIOMAS] + [('x-default', 'en')])
+            tem = idiomas(pagina)
+            outras = ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{SITE}{caminho(pagina, x)}"/>' for h, x in [(LANG[x], x) for x in tem] + [('x-default', 'en')]) if len(tem) > 1 else ''
             mapa.append(f'<url><loc>{SITE}{c}</loc><lastmod>{datas[c]["mudou"]}</lastmod>{outras}</url>')
     (a.em / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(mapa) + '\n</urlset>\n', encoding='utf-8')
     (a.em / 'robots.txt').write_text(f'User-agent: *\nDisallow: /gerador/\n\nSitemap: {SITE}/sitemap.xml\n', encoding='utf-8')

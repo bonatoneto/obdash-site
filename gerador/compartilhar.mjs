@@ -1,6 +1,7 @@
 // Imagens de 1200×630 que aparecem quando alguém manda o link: uma por idioma para a inicial e para cada guia.
 // Usa o próprio site gerado (painel, telas, fontes e cores). Rode depois do gerar.py, com o site servido no computador:
 //   PACOTES=<pasta com node_modules e Playwright> node gerador/compartilhar.mjs http://localhost:4180
+// Para refazer só uma, ponha o nome no fim, como comparativo-pt.
 import {createRequire} from 'module';import fs from 'fs';import path from 'path';
 const pede=createRequire(path.resolve(process.env.PACOTES||'.')+'/'),{chromium}=pede('playwright'),sharp=pede('sharp');
 const base=process.argv[2]||'http://localhost:4180',raiz=new URL('../',import.meta.url).pathname,saida=raiz+'img/compartilhar/';
@@ -11,7 +12,7 @@ const CSS=`body{width:1200px;height:630px;overflow:hidden;margin:0;position:rela
 .og{position:absolute;left:64px;top:58px;bottom:54px;display:flex;flex-direction:column;z-index:2}.og>img{width:330px;height:auto}
 .og h1{font-size:var(--t);line-height:1;margin:auto 0;max-width:none;text-wrap:balance}.og p{font:700 30px/1.25 Texto;color:#fff;max-width:none;margin:0}
 .og h1 b{font-size:1em;margin:0;line-height:1}.palco{position:absolute;perspective:1800px}.palco .fone{width:100%}`;
-const fila=ids.flatMap(i=>[['inicial',i],...['adaptador','luz','cronometro'].map(g=>[g,i])]);
+const fila=ids.flatMap(i=>[['inicial',i],...['comparativo','adaptador','luz','cronometro'].filter(g=>fs.existsSync(`${raiz}gerador/guias/${g}.${i}.html`)).map(g=>[g,i])]).filter(x=>!process.argv[3]||x.join('-')===process.argv[3]);
 const b=await chromium.launch({channel:'chrome'}).catch(()=>chromium.launch());
 await Promise.all([1,2,3].map(async()=>{
  const c=await b.newContext({viewport:{width:1200,height:630},deviceScaleFactor:1,reducedMotion:'reduce'}),p=await c.newPage();

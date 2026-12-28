@@ -2,7 +2,7 @@
 
 Site do OBDash, app de painel e scanner OBD2 para iPhone: [obdash.com.br](https://obdash.com.br).
 
-São 35 páginas em português, inglês, espanhol, francês e alemão: inicial, suporte, política de privacidade do iPhone e do Android e três guias. O GitHub Pages publica o que está na `main`, e o endereço vem do arquivo `CNAME`.
+São 36 páginas em português, inglês, espanhol, francês e alemão: inicial, suporte, política de privacidade do iPhone e do Android e três guias. A comparação de apps (`comparativo`) existe só em português (`SO_EM`, em `gerar.py`), porque usa preços e notas da App Store do Brasil: confira os números de tempos em tempos e troque a data no texto. O GitHub Pages publica o que está na `main`, e o endereço vem do arquivo `CNAME`.
 
 ## Mudar alguma coisa
 
